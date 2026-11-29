@@ -13,16 +13,16 @@ function getContaLink() {
 export default function Header() {
   return (
     <header className="header">
-      <Link to="/" className="header__logo" aria-label="Void Clothing, página inicial">
-        <img src="/assets/img/logo/logo-void-black.png" alt="Void Clothing" />
-      </Link>
 
       <nav className="header__nav" aria-label="Principal">
         <NavLink to="/" end>Início</NavLink>
         <NavLink to="/catalogo">Produtos</NavLink>
-        <NavLink to="/catalogo">Coleções</NavLink>
-        <NavLink to="/catalogo">Sobre</NavLink>
+        <NavLink to="/catalogo">Void</NavLink>
       </nav>
+
+      <Link to="/" className="header__logo" aria-label="Void Clothing, página inicial">
+        <img src="/assets/img/logo/logo-void-black.png" alt="Void Clothing" />
+      </Link>
 
       <div className="header__actions">
         <button type="button" className="header__icon" aria-label="Buscar produtos">
