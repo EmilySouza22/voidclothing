@@ -34,6 +34,10 @@ export default function Navbar() {
 	const location = useLocation();
 	const ehHome = location.pathname === '/';
 
+	let destinoPerfil = '/login';
+	if (ehEquipe) destinoPerfil = '/admin';
+	else if (estaLogado) destinoPerfil = '/minha-conta';
+
 	const [gavetaAberta, setGavetaAberta] = useState(false);
 	const [submenu, setSubmenu] = useState(null);
 
@@ -132,9 +136,9 @@ export default function Navbar() {
 						</svg>
 					</Link>
 					<Link
-						to={estaLogado ? '/meus-pedidos' : '/login'}
+						to={destinoPerfil}
 						className="navbar__icone"
-						aria-label="Minha conta"
+						aria-label={ehEquipe ? 'Painel administrativo' : 'Minha conta'}
 					>
 						<svg viewBox="0 0 24 24">
 							<circle cx="12" cy="8" r="4" />
