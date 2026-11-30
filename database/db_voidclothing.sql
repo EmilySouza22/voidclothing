@@ -11,6 +11,7 @@ CREATE TABLE usuarios (
     ativo BOOLEAN NOT NULL DEFAULT TRUE,
     criado_em DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
     versao_token INT UNSIGNED NOT NULL DEFAULT 0,
+    consentimento_em DATETIME NULL,
     PRIMARY KEY (id),
     CONSTRAINT uq_usuarios_email UNIQUE (email)
 );
