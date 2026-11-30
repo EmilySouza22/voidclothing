@@ -2,6 +2,8 @@ import '../styles/catalogo.css';
 import { useEffect, useId, useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import api, { mensagemErro } from '../api/api';
+import BotaoFavorito from '../components/BotaoFavorito';
+import useFavoritos from '../hooks/useFavoritos';
 
 const CHAVES = [
 	'categoria',
@@ -205,6 +207,11 @@ export default function Catalogo() {
 	const [painelAberto, setPainelAberto] = useState(false);
 	const [busca, setBusca] = useState('');
 	const [erroBusca, setErroBusca] = useState('');
+	const {
+		favoritos,
+		alternar: alternarFavorito,
+		aviso: avisoFavorito,
+	} = useFavoritos();
 
 	const consulta = useMemo(() => {
 		const obj = {};
@@ -644,6 +651,11 @@ export default function Catalogo() {
 						aria-live="polite"
 						aria-busy={carregando}
 					>
+						{avisoFavorito && (
+							<p className="catalogo__aviso-favorito" role="alert">
+								{avisoFavorito}
+							</p>
+						)}
 						{erro ? (
 							<div className="catalogo__aviso">
 								<p>{erro}</p>
@@ -681,7 +693,7 @@ export default function Catalogo() {
 								className={`catalogo__grade${carregando ? ' carregando' : ''}`}
 							>
 								{produtos.map((p) => (
-									<li key={p.id}>
+									<li key={p.id} className="catalogo__item">
 										<Link
 											to={`/produto/${encodeURIComponent(p.id)}`}
 											className="catalogo__card"
@@ -704,6 +716,12 @@ export default function Catalogo() {
 												<span>{formatoPreco.format(p.precoFinal)}</span>
 											</span>
 										</Link>
+										<BotaoFavorito
+											ativo={favoritos.has(p.id)}
+											nome={p.nome}
+											onClick={() => alternarFavorito(p.id)}
+											className="catalogo__favorito"
+										/>
 									</li>
 								))}
 							</ul>

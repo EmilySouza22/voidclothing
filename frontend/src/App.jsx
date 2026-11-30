@@ -25,6 +25,8 @@ import AdminClientes from './pages/admin/Clientes';
 import Sobre from './pages/Sobre';
 import Contato from './pages/Contato';
 import Faq from './pages/Faq';
+import Favoritos from './pages/Favoritos';
+import Enderecos from './pages/Enderecos';
 
 const EQUIPE = ['admin', 'funcionario'];
 
@@ -56,6 +58,8 @@ export default function App() {
 					<Route path="/meus-pedidos" element={<MeusPedidos />} />
 					<Route path="/meus-pedidos/:id" element={<DetalhePedido />} />
 					<Route path="/minha-conta" element={<MinhaConta />} />
+					<Route path="/minha-conta/favoritos" element={<Favoritos />} />
+					<Route path="/minha-conta/enderecos" element={<Enderecos />} />
 				</Route>
 
 				<Route element={<RotaPrivada perfis={EQUIPE} />}>

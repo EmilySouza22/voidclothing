@@ -1,0 +1,47 @@
+.botao-favorito {
+	display: grid;
+	place-items: center;
+	width: 36px;
+	height: 36px;
+	padding: 0;
+	background: rgba(255, 255, 255, 0.9);
+	border: 0;
+	border-radius: 50%;
+	color: var(--preto);
+	cursor: pointer;
+	transition:
+		transform 0.2s ease,
+		background-color 0.2s ease;
+}
+
+.botao-favorito:hover {
+	background: var(--branco);
+	transform: scale(1.08);
+}
+
+.botao-favorito svg {
+	width: 18px;
+	height: 18px;
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 1.6;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+	transition: fill 0.2s ease;
+}
+
+.botao-favorito.ativo svg {
+	fill: currentColor;
+}
+
+.botao-favorito:focus-visible {
+	outline: 2px solid var(--preto);
+	outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.botao-favorito,
+	.botao-favorito svg {
+		transition: none;
+	}
+}

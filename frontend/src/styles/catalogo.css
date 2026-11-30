@@ -804,3 +804,20 @@
 		animation: none;
 	}
 }
+
+.catalogo__item {
+	position: relative;
+}
+
+.catalogo__favorito {
+	position: absolute;
+	top: 10px;
+	right: 10px;
+	z-index: 1;
+}
+
+.catalogo__aviso-favorito {
+	margin: 0 0 16px;
+	color: #b91c1c;
+	font-size: 12px;
+}

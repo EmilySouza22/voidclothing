@@ -23,5 +23,7 @@ router.use('/clientes', require('./clientes.routes'));
 router.use('/dashboard', require('./dashboard.routes'));
 router.use('/admin', require('./admin.routes'));
 router.use('/contato', require('./contato.routes'));
+router.use('/enderecos', require('./enderecos.routes'));
+router.use('/favoritos', require('./favoritos.routes'));
 
 module.exports = router;
