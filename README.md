@@ -84,14 +84,14 @@ mysql -u root -p -e "source database/seed.sql"
 mysql -u root -p -e "source database/seed-produtos.sql"
 ```
 
-- `schema.sql`: cria o banco e as tabelas (apaga e recria o banco, então os dados existentes são perdidos).
-- `seed.sql`: insere os dados de teste.
+- `db_voidclothing.sql`: cria o banco e as tabelas (apaga e recria o banco, então os dados existentes são perdidos).
+- `seed.sql` e `seed-produtos.sql`: inserem os dados de teste.
 
-Alternativa: abra cada arquivo no MySQL Workbench e execute tudo, primeiro o `schema.sql` e depois o `seed.sql`.
+Alternativa: abra cada arquivo no MySQL Workbench e execute tudo, na mesma ordem dos comandos acima.
 
 ### Usuários de teste
 
-Senha de todos: `Senha@123`
+Senha de todos: `Senha@123` (só para testes: essa senha é recusada no cadastro de contas novas).
 
 | Perfil      | E-mail                       |
 | ----------- | ---------------------------- |
@@ -114,7 +114,13 @@ cp .env.example .env
 npm run dev
 ```
 
-No Windows, use `copy .env.example .env`. Abra o `.env` e preencha `DB_USER`, `DB_PASSWORD` e `JWT_SECRET`. A API roda em `http://localhost:3000`.
+No Windows, use `copy .env.example .env`. Abra o `.env` e preencha `DB_USER`, `DB_PASSWORD` e `JWT_SECRET`. O servidor não inicia com o `JWT_SECRET` de exemplo nem com um menor que 32 caracteres; gere um com:
+
+```bash
+node -e "console.log(require('crypto').randomBytes(48).toString('hex'))"
+```
+
+ A API roda em `http://localhost:3000`.
 
 **Frontend** (terminal 2):
 
@@ -127,3 +133,16 @@ npm run dev
 Acesse `http://localhost:5173`. O frontend repassa as chamadas `/api` para o backend, então os dois precisam estar rodando.
 
 Para testar a conexão: `http://localhost:5173/exemplo`.
+
+## Segurança
+
+As regras de negócio e as permissões são verificadas no **backend**; o frontend só melhora a experiência.
+
+- **Senhas:** guardadas com bcrypt e nunca devolvidas pela API. Mínimo de 8 caracteres, com letra e número, e senhas fáceis de adivinhar (como `Senha@123` ou `qwerty2024`) são recusadas.
+- **Login:** a mesma mensagem e o mesmo tempo de resposta para e-mail inexistente e senha errada, para não revelar quem tem conta. Limite de 10 tentativas erradas a cada 15 minutos por IP; cadastro limitado a 5 por hora.
+- **Sessão (JWT):** algoritmo fixo e segredo obrigatório (o servidor não inicia com o segredo de exemplo). O perfil é lido do banco a cada requisição; trocar a senha encerra as sessões antigas e contas desativadas perdem o acesso na hora.
+- **Injeção de SQL:** todas as consultas usam parâmetros (`?`). Os poucos valores escritos direto no SQL vêm de listas fixas no código.
+- **Permissões:** cliente só acessa os próprios dados (carrinho, endereços, pedidos). Funcionário não recebe dados financeiros. Todo cadastro pelo site cria um `cliente`.
+- **Regras de compra:** preço e frete calculados no servidor; o estoque é baixado dentro de uma transação que confere a quantidade, então nunca se vende sem estoque; o pedido nasce como "aguardando pagamento" e cada pedido aceita um único pagamento.
+- **Dados enviados:** tipo, tamanho e formato validados em cada rota; JSON inválido recebe erro 400 e o corpo é limitado a 100 KB. Erros internos devolvem mensagem genérica, sem detalhes do servidor.
+- **LGPD:** a data em que o cliente aceitou os termos fica registrada.

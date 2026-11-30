@@ -2,9 +2,11 @@ const pool = require('../config/db');
 const { corpoValido } = require('../utils/validacao');
 const { calcularFrete } = require('../utils/frete');
 const { carregarConfiguracoes } = require('../utils/configuracoes');
+const { PRAZO_PAGAMENTO_HORAS } = require('../services/pedidosExpirados');
 
 const METODOS = ['pix', 'cartao_credito', 'cartao_debito'];
 const INDISPONIVEL = 'Alguns itens ficaram indisponíveis. Revise seu carrinho.';
+const LIMITE_PEDIDOS_ABERTOS = 3;
 
 const reais = (centavos) => centavos / 100;
 
@@ -23,13 +25,13 @@ function lerIdNumero(valor) {
 async function carregarItens(executor, usuarioId, travar) {
 	const [linhas] = await executor.query(
 		`SELECT ci.variacao_id, ci.quantidade, v.tamanho, v.cor, v.estoque,
-            p.id AS produto_id, p.nome, p.imagem_url, p.ativo,
-            COALESCE(p.preco_promocional, p.preco) AS preco_unitario, p.preco AS preco_original
-       FROM carrinho_itens ci
-       JOIN produto_variacoes v ON v.id = ci.variacao_id
-       JOIN produtos p ON p.id = v.produto_id
-      WHERE ci.usuario_id = ?
-      ORDER BY ci.id${travar ? ' FOR UPDATE' : ''}`,
+		        p.id AS produto_id, p.nome, p.imagem_url, p.ativo,
+		        COALESCE(p.preco_promocional, p.preco) AS preco_unitario, p.preco AS preco_original
+		   FROM carrinho_itens ci
+		   JOIN produto_variacoes v ON v.id = ci.variacao_id
+		   JOIN produtos p ON p.id = v.produto_id
+		  WHERE ci.usuario_id = ?
+		  ORDER BY ci.id${travar ? ' FOR UPDATE' : ''}`,
 		[usuarioId],
 	);
 
@@ -76,6 +78,7 @@ async function previa(req, res) {
 		const itens = await carregarItens(pool, req.usuario.id, false);
 		const configuracoes = await carregarConfiguracoes();
 		const conta = calcularConta(itens, endereco.estado, configuracoes);
+
 		return res.json({
 			itens: itens.map((i) => ({
 				variacaoId: i.variacaoId,
@@ -127,6 +130,7 @@ async function criar(req, res) {
 	}
 
 	const usuarioId = req.usuario.id;
+
 	let configuracoes;
 	try {
 		configuracoes = await carregarConfiguracoes();
@@ -140,6 +144,26 @@ async function criar(req, res) {
 	const conexao = await pool.getConnection();
 	try {
 		await conexao.beginTransaction();
+
+		await conexao.query('SELECT id FROM usuarios WHERE id = ? FOR UPDATE', [
+			usuarioId,
+		]);
+
+		const [[{ abertos }]] = await conexao.query(
+			`SELECT COUNT(*) AS abertos
+			   FROM pedidos
+			  WHERE cliente_id = ?
+			    AND status = 'aguardando_pagamento'
+			    AND criado_em >= NOW() - INTERVAL ? HOUR`,
+			[usuarioId, PRAZO_PAGAMENTO_HORAS],
+		);
+
+		if (abertos >= LIMITE_PEDIDOS_ABERTOS) {
+			await conexao.rollback();
+			return res.status(409).json({
+				erro: `Você já tem ${LIMITE_PEDIDOS_ABERTOS} pedidos aguardando pagamento. Conclua o pagamento de um deles antes de fazer outro (pedidos não pagos são cancelados em ${PRAZO_PAGAMENTO_HORAS} horas).`,
+			});
+		}
 
 		const [[endereco]] = await conexao.query(
 			'SELECT id, estado FROM enderecos WHERE id = ? AND usuario_id = ?',
@@ -163,7 +187,7 @@ async function criar(req, res) {
 			return res.status(409).json({ erro: INDISPONIVEL });
 		}
 
-		const conta = calcularConta(itens, endereco.estado);
+		const conta = calcularConta(itens, endereco.estado, configuracoes);
 
 		if (!conta.frete) {
 			await conexao.rollback();
@@ -174,7 +198,7 @@ async function criar(req, res) {
 
 		const [pedido] = await conexao.query(
 			`INSERT INTO pedidos (cliente_id, endereco_id, subtotal, frete, total, status)
-       VALUES (?, ?, ?, ?, ?, 'aguardando_pagamento')`,
+			 VALUES (?, ?, ?, ?, ?, 'aguardando_pagamento')`,
 			[
 				usuarioId,
 				endereco.id,

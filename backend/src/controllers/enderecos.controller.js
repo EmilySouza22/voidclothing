@@ -210,6 +210,18 @@ async function atualizar(req, res) {
 			return res.status(404).json({ erro: 'Endereço não encontrado.' });
 		}
 
+		// Endereço já usado em pedido não pode mudar: o pedido passaria a mostrar (e entregar em) outro lugar.
+		const [[usado]] = await conexao.query(
+			'SELECT 1 AS usado FROM pedidos WHERE endereco_id = ? LIMIT 1',
+			[id],
+		);
+		if (usado) {
+			await conexao.rollback();
+			return res.status(409).json({
+				erro: 'Este endereço já foi usado em um pedido e não pode ser alterado. Cadastre um novo endereço.',
+			});
+		}
+
 		if (dados.principal) {
 			await conexao.query(
 				'UPDATE enderecos SET principal = FALSE WHERE usuario_id = ?',

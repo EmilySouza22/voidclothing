@@ -3,6 +3,48 @@ const PADRAO_EMAIL =
 	/^[^\s@<>()[\]\\,;:"']+@[^\s@<>()[\]\\,;:"']+\.[a-z]{2,}$/i;
 const REPETICAO = /(.)\1{4,}/u;
 
+// Palavras que aparecem nas listas de senhas mais vazadas (e o nome da loja).
+// Se, tirando números e símbolos, a senha for só uma delas, ela é recusada.
+// Ex.: "Senha@123" vira "senha", "qwerty2024" vira "qwerty", "VoidClothing1" vira "voidclothing".
+const PALAVRAS_OBVIAS = new Set([
+	'senha',
+	'senhas',
+	'minhasenha',
+	'password',
+	'pass',
+	'admin',
+	'administrador',
+	'teste',
+	'test',
+	'mudar',
+	'mudarsenha',
+	'trocar',
+	'qwerty',
+	'qwert',
+	'asdf',
+	'asdfgh',
+	'zxcvbn',
+	'abc',
+	'abcd',
+	'abcde',
+	'abcdef',
+	'abcdefg',
+	'iloveyou',
+	'teamo',
+	'amor',
+	'brasil',
+	'flamengo',
+	'corinthians',
+	'palmeiras',
+	'gremio',
+	'login',
+	'usuario',
+	'user',
+	'void',
+	'voidclothing',
+	'clothing',
+]);
+
 function corpoValido(corpo) {
 	return Boolean(corpo) && typeof corpo === 'object' && !Array.isArray(corpo);
 }
@@ -43,6 +85,24 @@ function lerTelefone(valor) {
 		: { ok: false };
 }
 
+// Só as letras da senha, em minúsculo e sem acento ("Señha@123" -> "senha")
+function letrasDaSenha(senha) {
+	return senha
+		.normalize('NFD')
+		.replace(/\p{M}/gu, '')
+		.toLowerCase()
+		.replace(/[^\p{L}]/gu, '');
+}
+
+function senhaObvia(senha) {
+	const letras = letrasDaSenha(senha);
+	return (
+		letras.length < 3 || // "a1234567", "ab123456": quase só números
+		PALAVRAS_OBVIAS.has(letras) || // "Senha@123", "qwerty2024"
+		/(.)\1{3,}/u.test(senha) // "aaaa1111": mesmo caractere 4 vezes seguidas
+	);
+}
+
 function erroSenha(senha) {
 	if (
 		typeof senha !== 'string' ||
@@ -53,6 +113,9 @@ function erroSenha(senha) {
 	}
 	if (!/\p{L}/u.test(senha) || !/\d/.test(senha)) {
 		return 'A senha precisa ter pelo menos uma letra e um número.';
+	}
+	if (senhaObvia(senha)) {
+		return 'Essa senha é fácil de adivinhar. Evite palavras comuns (como "senha" ou o nome da loja), sequências e caracteres repetidos.';
 	}
 	return null;
 }
