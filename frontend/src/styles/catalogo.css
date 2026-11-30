@@ -44,19 +44,7 @@
 	height: 14px;
 	fill: currentColor;
 	stroke: none;
-	animation: catalogo-brilho 3.2s ease-in-out infinite;
-}
-
-@keyframes catalogo-brilho {
-	0%,
-	100% {
-		opacity: 1;
-		transform: scale(1) rotate(0deg);
-	}
-	50% {
-		opacity: 0.5;
-		transform: scale(0.8) rotate(45deg);
-	}
+	animation: estrela-brilho 3.2s ease-in-out infinite;
 }
 
 .catalogo__titulo {

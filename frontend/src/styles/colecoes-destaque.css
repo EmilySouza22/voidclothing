@@ -8,16 +8,17 @@
 .colecoes__topo {
 	display: flex;
 	align-items: center;
-	gap: clamp(12px, 2vw, 24px);
+	gap: clamp(12px, 0.5vw, 24px);
 	max-width: 1400px;
 	margin: 0 auto clamp(20px, 3vw, 32px);
 }
 
 .colecoes__marcador {
 	flex-shrink: 0;
-	width: 18px;
-	height: 18px;
+	width: 14px;
+	height: 14px;
 	fill: currentColor;
+	animation: estrela-brilho 3.2s ease-in-out infinite;
 }
 
 .colecoes__titulo {
@@ -270,6 +271,10 @@
 	.colecoes__moldura,
 	.colecoes__moldura img {
 		transition: none;
+	}
+
+	.colecoes__marcador {
+		animation: none;
 	}
 
 	.colecoes__card:hover::before,

@@ -16,15 +16,16 @@
 .vitrine__topo {
 	display: flex;
 	align-items: center;
-	gap: clamp(12px, 2vw, 24px);
+	gap: clamp(12px, 0.5vw, 24px);
 	margin-bottom: clamp(20px, 3vw, 32px);
 }
 
 .vitrine__marcador {
 	flex-shrink: 0;
-	width: 18px;
-	height: 18px;
+	width: 14px;
+	height: 14px;
 	fill: currentColor;
+	animation: estrela-brilho 3.2s ease-in-out infinite;
 }
 
 .vitrine__titulo {
@@ -197,5 +198,9 @@
 	.vitrine__foto img,
 	.vitrine__mais-icone {
 		transition: none;
+	}
+
+	.vitrine__marcador {
+		animation: none;
 	}
 }
