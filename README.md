@@ -45,11 +45,11 @@ Identidade visual moderna, limpa e minimalista, com estética streetwear e urban
 
 ### Paleta de cores
 
-| Cor | Código | Uso |
-|---|---|---|
-| ![#111111](https://img.shields.io/badge/%20%20%20%20%20%20%20-111111?style=flat-square) | `#111111` | Textos, botões e fundos escuros |
-| ![#000000](https://img.shields.io/badge/%20%20%20%20%20%20%20-000000?style=flat-square) | `#000000` | Títulos e estados de destaque |
-| ![#8c8c8c](https://img.shields.io/badge/%20%20%20%20%20%20%20-8c8c8c?style=flat-square) | `#8c8c8c` | Textos secundários e detalhes |
+| Cor                                                                                     | Código    | Uso                                 |
+| --------------------------------------------------------------------------------------- | --------- | ----------------------------------- |
+| ![#111111](https://img.shields.io/badge/%20%20%20%20%20%20%20-111111?style=flat-square) | `#111111` | Textos, botões e fundos escuros     |
+| ![#000000](https://img.shields.io/badge/%20%20%20%20%20%20%20-000000?style=flat-square) | `#000000` | Títulos e estados de destaque       |
+| ![#8c8c8c](https://img.shields.io/badge/%20%20%20%20%20%20%20-8c8c8c?style=flat-square) | `#8c8c8c` | Textos secundários e detalhes       |
 | ![#FFFFFF](https://img.shields.io/badge/%20%20%20%20%20%20%20-FFFFFF?style=flat-square) | `#FFFFFF` | Fundos e textos sobre áreas escuras |
 
 ### Tipografia
@@ -79,8 +79,9 @@ voidclothing/
 O banco se chama `db_voidclothing`. Importe os scripts da pasta `database/` nesta ordem, a partir da raiz do projeto:
 
 ```bash
-mysql -u root -p -e "source database/schema.sql"
+mysql -u root -p -e "source database/db_voidclothing.sql"
 mysql -u root -p -e "source database/seed.sql"
+mysql -u root -p -e "source database/seed-produtos.sql"
 ```
 
 - `schema.sql`: cria o banco e as tabelas (apaga e recria o banco, então os dados existentes são perdidos).
@@ -92,11 +93,11 @@ Alternativa: abra cada arquivo no MySQL Workbench e execute tudo, primeiro o `sc
 
 Senha de todos: `Senha@123`
 
-| Perfil | E-mail |
-|---|---|
-| admin | admin@voidclothing.com |
+| Perfil      | E-mail                       |
+| ----------- | ---------------------------- |
+| admin       | admin@voidclothing.com       |
 | funcionario | funcionario@voidclothing.com |
-| cliente | lucas@email.com |
+| cliente     | lucas@email.com              |
 
 ## Como rodar
 

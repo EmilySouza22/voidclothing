@@ -13,6 +13,7 @@ import MeusPedidos from './pages/MeusPedidos';
 import DetalhePedido from './pages/DetalhePedido';
 import MinhaConta from './pages/MinhaConta';
 import Exemplo from './pages/Exemplo';
+import PaginaEmConstrucao from './components/PaginaEmConstrucao';
 import NotFound from './pages/NotFound';
 
 import AdminPainel from './pages/admin/Painel';
@@ -25,35 +26,46 @@ import AdminClientes from './pages/admin/Clientes';
 const EQUIPE = ['admin', 'funcionario'];
 
 export default function App() {
-  return (
-    <Routes>
-      <Route element={<Layout />}>
-        <Route path="/" element={<Home />} />
-        <Route path="/catalogo" element={<Catalogo />} />
-        <Route path="/produto/:id" element={<ProdutoDetalhe />} />
-        <Route path="/login" element={<Login />} />
-        <Route path="/cadastro" element={<Cadastro />} />
-        <Route path="/exemplo" element={<Exemplo />} />
+	return (
+		<Routes>
+			<Route element={<Layout />}>
+				<Route path="/" element={<Home />} />
+				<Route path="/catalogo" element={<Catalogo />} />
+				<Route path="/produto/:id" element={<ProdutoDetalhe />} />
+				<Route path="/login" element={<Login />} />
+				<Route path="/cadastro" element={<Cadastro />} />
+				<Route path="/exemplo" element={<Exemplo />} />
+				<Route path="/sobre" element={<PaginaEmConstrucao />} />
+				<Route path="/contato" element={<PaginaEmConstrucao />} />
+				<Route path="/faq" element={<PaginaEmConstrucao />} />
+				<Route path="/trocas" element={<PaginaEmConstrucao />} />
+				<Route
+					path="/politica-de-privacidade"
+					element={<PaginaEmConstrucao />}
+				/>
+				<Route path="/politica-de-frete" element={<PaginaEmConstrucao />} />
+				<Route path="/politica-de-troca" element={<PaginaEmConstrucao />} />
+				<Route path="/termos-de-servico" element={<PaginaEmConstrucao />} />
 
-        <Route element={<RotaPrivada />}>
-          <Route path="/carrinho" element={<Carrinho />} />
-          <Route path="/checkout" element={<Checkout />} />
-          <Route path="/meus-pedidos" element={<MeusPedidos />} />
-          <Route path="/meus-pedidos/:id" element={<DetalhePedido />} />
-          <Route path="/minha-conta" element={<MinhaConta />} />
-        </Route>
+				<Route element={<RotaPrivada />}>
+					<Route path="/carrinho" element={<Carrinho />} />
+					<Route path="/checkout" element={<Checkout />} />
+					<Route path="/meus-pedidos" element={<MeusPedidos />} />
+					<Route path="/meus-pedidos/:id" element={<DetalhePedido />} />
+					<Route path="/minha-conta" element={<MinhaConta />} />
+				</Route>
 
-        <Route element={<RotaPrivada perfis={EQUIPE} />}>
-          <Route path="/admin" element={<AdminPainel />} />
-          <Route path="/admin/produtos" element={<AdminProdutos />} />
-          <Route path="/admin/categorias" element={<AdminCategorias />} />
-          <Route path="/admin/estoque" element={<AdminEstoque />} />
-          <Route path="/admin/pedidos" element={<AdminPedidos />} />
-          <Route path="/admin/clientes" element={<AdminClientes />} />
-        </Route>
+				<Route element={<RotaPrivada perfis={EQUIPE} />}>
+					<Route path="/admin" element={<AdminPainel />} />
+					<Route path="/admin/produtos" element={<AdminProdutos />} />
+					<Route path="/admin/categorias" element={<AdminCategorias />} />
+					<Route path="/admin/estoque" element={<AdminEstoque />} />
+					<Route path="/admin/pedidos" element={<AdminPedidos />} />
+					<Route path="/admin/clientes" element={<AdminClientes />} />
+				</Route>
 
-        <Route path="*" element={<NotFound />} />
-      </Route>
-    </Routes>
-  );
+				<Route path="*" element={<NotFound />} />
+			</Route>
+		</Routes>
+	);
 }
