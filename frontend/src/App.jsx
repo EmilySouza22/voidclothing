@@ -27,6 +27,14 @@ import Contato from './pages/Contato';
 import Faq from './pages/Faq';
 import Favoritos from './pages/Favoritos';
 import Enderecos from './pages/Enderecos';
+import PaginaDocumento from './components/PaginaDocumento';
+import Trocas from './pages/Trocas';
+import {
+	PRIVACIDADE,
+	POLITICA_FRETE,
+	POLITICA_TROCA,
+	TERMOS,
+} from './content/documentos';
 
 const EQUIPE = ['admin', 'funcionario'];
 
@@ -43,14 +51,23 @@ export default function App() {
 				<Route path="/sobre" element={<Sobre />} />
 				<Route path="/contato" element={<Contato />} />
 				<Route path="/faq" element={<Faq />} />
-				<Route path="/trocas" element={<PaginaEmConstrucao />} />
+				<Route path="/trocas" element={<Trocas />} />
 				<Route
 					path="/politica-de-privacidade"
-					element={<PaginaEmConstrucao />}
+					element={<PaginaDocumento documento={PRIVACIDADE} />}
 				/>
-				<Route path="/politica-de-frete" element={<PaginaEmConstrucao />} />
-				<Route path="/politica-de-troca" element={<PaginaEmConstrucao />} />
-				<Route path="/termos-de-servico" element={<PaginaEmConstrucao />} />
+				<Route
+					path="/politica-de-frete"
+					element={<PaginaDocumento documento={POLITICA_FRETE} />}
+				/>
+				<Route
+					path="/politica-de-troca"
+					element={<PaginaDocumento documento={POLITICA_TROCA} />}
+				/>
+				<Route
+					path="/termos-de-servico"
+					element={<PaginaDocumento documento={TERMOS} />}
+				/>
 
 				<Route element={<RotaPrivada />}>
 					<Route path="/carrinho" element={<Carrinho />} />
