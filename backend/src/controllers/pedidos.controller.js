@@ -1,8 +1,9 @@
 const pool = require('../config/db');
 const { corpoValido } = require('../utils/validacao');
 const { calcularFrete } = require('../utils/frete');
+const { carregarConfiguracoes } = require('../utils/configuracoes');
 
-const METODOS = ['pix', 'cartao_credito', 'cartao_debito', 'boleto'];
+const METODOS = ['pix', 'cartao_credito', 'cartao_debito'];
 const INDISPONIVEL = 'Alguns itens ficaram indisponíveis. Revise seu carrinho.';
 
 const reais = (centavos) => centavos / 100;
@@ -23,7 +24,7 @@ async function carregarItens(executor, usuarioId, travar) {
 	const [linhas] = await executor.query(
 		`SELECT ci.variacao_id, ci.quantidade, v.tamanho, v.cor, v.estoque,
             p.id AS produto_id, p.nome, p.imagem_url, p.ativo,
-            COALESCE(p.preco_promocional, p.preco) AS preco_unitario
+            COALESCE(p.preco_promocional, p.preco) AS preco_unitario, p.preco AS preco_original
        FROM carrinho_itens ci
        JOIN produto_variacoes v ON v.id = ci.variacao_id
        JOIN produtos p ON p.id = v.produto_id
@@ -41,16 +42,17 @@ async function carregarItens(executor, usuarioId, travar) {
 		cor: l.cor,
 		quantidade: l.quantidade,
 		precoCentavos: Math.round(Number(l.preco_unitario) * 100),
+		precoOriginalCentavos: Math.round(Number(l.preco_original) * 100),
 		disponivel: Boolean(l.ativo) && l.estoque >= l.quantidade,
 	}));
 }
 
-function calcularConta(itens, estado) {
+function calcularConta(itens, estado, configuracoes) {
 	const subtotal = itens.reduce(
 		(soma, i) => soma + i.precoCentavos * i.quantidade,
 		0,
 	);
-	const frete = calcularFrete(estado, subtotal);
+	const frete = calcularFrete(estado, subtotal, configuracoes);
 	return {
 		subtotal,
 		frete,
@@ -72,8 +74,8 @@ async function previa(req, res) {
 			return res.status(404).json({ erro: 'Endereço não encontrado.' });
 
 		const itens = await carregarItens(pool, req.usuario.id, false);
-		const conta = calcularConta(itens, endereco.estado);
-
+		const configuracoes = await carregarConfiguracoes();
+		const conta = calcularConta(itens, endereco.estado, configuracoes);
 		return res.json({
 			itens: itens.map((i) => ({
 				variacaoId: i.variacaoId,
@@ -125,8 +127,17 @@ async function criar(req, res) {
 	}
 
 	const usuarioId = req.usuario.id;
-	const conexao = await pool.getConnection();
+	let configuracoes;
+	try {
+		configuracoes = await carregarConfiguracoes();
+	} catch (erro) {
+		console.error('Erro ao carregar configurações:', erro);
+		return res
+			.status(500)
+			.json({ erro: 'Não foi possível finalizar o pedido. Nada foi cobrado.' });
+	}
 
+	const conexao = await pool.getConnection();
 	try {
 		await conexao.beginTransaction();
 
@@ -176,13 +187,14 @@ async function criar(req, res) {
 		const pedidoId = pedido.insertId;
 
 		await conexao.query(
-			'INSERT INTO pedido_itens (pedido_id, variacao_id, quantidade, preco_unitario) VALUES ?',
+			'INSERT INTO pedido_itens (pedido_id, variacao_id, quantidade, preco_unitario, preco_original) VALUES ?',
 			[
 				itens.map((i) => [
 					pedidoId,
 					i.variacaoId,
 					i.quantidade,
 					reais(i.precoCentavos),
+					reais(i.precoOriginalCentavos),
 				]),
 			],
 		);

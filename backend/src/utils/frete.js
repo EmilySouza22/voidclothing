@@ -6,10 +6,10 @@ const REGIOES = {
 	PR: 'sul',
 	SC: 'sul',
 	RS: 'sul',
-	DF: 'centro-oeste',
-	GO: 'centro-oeste',
-	MT: 'centro-oeste',
-	MS: 'centro-oeste',
+	DF: 'centroOeste',
+	GO: 'centroOeste',
+	MT: 'centroOeste',
+	MS: 'centroOeste',
 	BA: 'nordeste',
 	SE: 'nordeste',
 	AL: 'nordeste',
@@ -28,27 +28,27 @@ const REGIOES = {
 	TO: 'norte',
 };
 
-const TABELA = {
-	sudeste: { centavos: 1990, prazo: '1 a 4 dias úteis' },
-	sul: { centavos: 2490, prazo: '1 a 5 dias úteis' },
-	'centro-oeste': { centavos: 2990, prazo: '1 a 5 dias úteis' },
-	nordeste: { centavos: 3490, prazo: '2 a 5 dias úteis' },
-	norte: { centavos: 3990, prazo: '3 a 6 dias úteis' },
+const PRAZOS = {
+	sudeste: '1 a 4 dias úteis',
+	sul: '1 a 5 dias úteis',
+	centroOeste: '1 a 5 dias úteis',
+	nordeste: '2 a 5 dias úteis',
+	norte: '3 a 6 dias úteis',
 };
 
-const FRETE_GRATIS_CENTAVOS = 24990;
-
-function calcularFrete(estado, subtotalCentavos) {
+function calcularFrete(estado, subtotalCentavos, configuracoes) {
 	if (typeof estado !== 'string' || !Object.hasOwn(REGIOES, estado))
 		return null;
-	const { centavos, prazo } = TABELA[REGIOES[estado]];
-	const gratis = subtotalCentavos >= FRETE_GRATIS_CENTAVOS;
+
+	const regiao = REGIOES[estado];
+	const minimo = configuracoes.freteGratisMinimoCentavos;
+	const gratis = minimo !== null && subtotalCentavos >= minimo;
+
 	return {
-		centavos: gratis ? 0 : centavos,
-		prazo,
-		faltaParaGratisCentavos: gratis
-			? 0
-			: FRETE_GRATIS_CENTAVOS - subtotalCentavos,
+		centavos: gratis ? 0 : configuracoes.fretesCentavos[regiao],
+		prazo: PRAZOS[regiao],
+		faltaParaGratisCentavos:
+			gratis || minimo === null ? 0 : minimo - subtotalCentavos,
 	};
 }
 
