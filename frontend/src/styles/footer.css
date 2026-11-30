@@ -1,0 +1,173 @@
+.rodape {
+	padding: clamp(28px, 4vw, 44px) clamp(16px, 3vw, 40px) 28px;
+	background: #000;
+	color: var(--branco);
+	font-family: 'Space Mono', ui-monospace, 'Courier New', monospace;
+}
+
+.rodape__inner {
+	display: grid;
+	grid-template-columns: repeat(4, 1fr);
+	gap: 36px clamp(24px, 4vw, 64px);
+	max-width: 1400px;
+	margin: 0 auto;
+}
+
+.rodape__marca {
+	display: flex;
+	flex-direction: column;
+	gap: 44px;
+}
+
+.rodape__marca img {
+	display: block;
+	width: clamp(140px, 14vw, 200px);
+	height: auto;
+}
+
+.rodape__redes {
+	display: flex;
+	gap: 14px;
+}
+
+.rodape__redes a {
+	--rede-traco: #000;
+	display: grid;
+	color: var(--branco);
+	transition: opacity 0.2s ease;
+}
+
+.rodape__redes a:hover {
+	opacity: 0.7;
+}
+
+.rodape__redes svg {
+	width: 18px;
+	height: 18px;
+}
+
+.rodape__titulo {
+	margin: 0 0 18px;
+	font-size: 11px;
+	font-weight: 700;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+}
+
+.rodape__coluna ul {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.rodape__coluna a {
+	color: inherit;
+	font-size: 11px;
+	letter-spacing: 0.03em;
+	text-decoration: none;
+	text-transform: uppercase;
+}
+
+.rodape__coluna a:hover,
+.rodape__coluna a:focus-visible {
+	text-decoration: underline;
+	text-underline-offset: 4px;
+}
+
+.rodape__base {
+	display: grid;
+	grid-template-columns: repeat(4, 1fr);
+	align-items: center;
+	gap: 16px clamp(24px, 4vw, 64px);
+	max-width: 1400px;
+	margin: 44px auto 0;
+	font-size: 11px;
+}
+
+.rodape__base p {
+	grid-column: 1 / 3;
+	margin: 0;
+}
+
+.rodape__topo {
+	grid-column: 3;
+	justify-self: start;
+	display: inline-flex;
+	align-items: center;
+	gap: 12px;
+	padding: 0;
+	background: none;
+	border: 0;
+	color: inherit;
+	font: inherit;
+	cursor: pointer;
+}
+
+.rodape__circulo {
+	display: grid;
+	place-items: center;
+	width: 26px;
+	height: 26px;
+	border-radius: 50%;
+	background: var(--branco);
+	color: #000;
+	transition: transform 0.25s ease;
+}
+
+.rodape__circulo svg {
+	width: 14px;
+	height: 14px;
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 1.8;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+
+.rodape__topo:hover .rodape__circulo,
+.rodape__topo:focus-visible .rodape__circulo {
+	transform: translateY(-3px);
+}
+
+.rodape a:focus-visible,
+.rodape button:focus-visible {
+	outline: 2px solid var(--branco);
+	outline-offset: 3px;
+}
+
+@media (max-width: 900px) {
+	.rodape__inner {
+		grid-template-columns: repeat(2, 1fr);
+	}
+
+	.rodape__marca {
+		grid-column: 1 / -1;
+		flex-direction: row;
+		align-items: center;
+		justify-content: space-between;
+	}
+
+	.rodape__base {
+		grid-template-columns: 1fr;
+	}
+
+	.rodape__base p,
+	.rodape__topo {
+		grid-column: auto;
+	}
+}
+
+@media (max-width: 520px) {
+	.rodape__inner {
+		grid-template-columns: 1fr;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.rodape__circulo {
+		transition: none;
+	}
+}
