@@ -1,9 +1,14 @@
 const pool = require('../config/db');
 const { corpoValido } = require('../utils/validacao');
 const { calcularFrete } = require('../utils/frete');
+const { PRAZO_PAGAMENTO_HORAS } = require('../services/pedidosExpirados');
 
 const METODOS = ['pix', 'cartao_credito', 'cartao_debito', 'boleto'];
 const INDISPONIVEL = 'Alguns itens ficaram indisponíveis. Revise seu carrinho.';
+
+// Quantos pedidos "aguardando pagamento" um cliente pode ter ao mesmo tempo.
+// Sem isso, uma conta só conseguiria prender o estoque inteiro da loja sem pagar.
+const LIMITE_PEDIDOS_ABERTOS = 3;
 
 const reais = (centavos) => centavos / 100;
 
@@ -129,6 +134,28 @@ async function criar(req, res) {
 
 	try {
 		await conexao.beginTransaction();
+
+		// Trava o cliente: dois pedidos dele ao mesmo tempo esperam um pelo outro,
+		// então ninguém passa do limite de pedidos abertos abrindo várias abas.
+		await conexao.query('SELECT id FROM usuarios WHERE id = ? FOR UPDATE', [
+			usuarioId,
+		]);
+
+		const [[{ abertos }]] = await conexao.query(
+			`SELECT COUNT(*) AS abertos
+         FROM pedidos
+        WHERE cliente_id = ?
+          AND status = 'aguardando_pagamento'
+          AND criado_em >= NOW() - INTERVAL ? HOUR`,
+			[usuarioId, PRAZO_PAGAMENTO_HORAS],
+		);
+
+		if (abertos >= LIMITE_PEDIDOS_ABERTOS) {
+			await conexao.rollback();
+			return res.status(409).json({
+				erro: `Você já tem ${LIMITE_PEDIDOS_ABERTOS} pedidos aguardando pagamento. Conclua o pagamento de um deles antes de fazer outro (pedidos não pagos são cancelados em ${PRAZO_PAGAMENTO_HORAS} horas).`,
+			});
+		}
 
 		const [[endereco]] = await conexao.query(
 			'SELECT id, estado FROM enderecos WHERE id = ? AND usuario_id = ?',
