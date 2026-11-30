@@ -35,7 +35,7 @@ module.exports = async function autenticar(req, res, next) {
 
 	try {
 		const [linhas] = await db.execute(
-			'SELECT id, perfil, versao_token FROM usuarios WHERE id = ? AND ativo = TRUE',
+			'SELECT id, perfil, cargo, versao_token FROM usuarios WHERE id = ? AND ativo = TRUE',
 			[dados.id],
 		);
 
@@ -45,7 +45,11 @@ module.exports = async function autenticar(req, res, next) {
 				.json({ erro: 'Sessão inválida. Faça login novamente.' });
 		}
 
-		req.usuario = { id: linhas[0].id, perfil: linhas[0].perfil };
+		req.usuario = {
+			id: linhas[0].id,
+			perfil: linhas[0].perfil,
+			cargo: linhas[0].cargo,
+		};
 		return next();
 	} catch (erro) {
 		console.error('Erro ao validar sessão:', erro);

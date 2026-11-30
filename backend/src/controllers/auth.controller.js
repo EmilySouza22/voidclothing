@@ -1,6 +1,7 @@
 const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
 const db = require('../config/db');
+const { permissoesDoCargo } = require('../utils/permissoes');
 const {
 	corpoValido,
 	lerTexto,
@@ -44,11 +45,9 @@ async function cadastrar(req, res) {
 			.json({ erro: 'Telefone inválido. Informe DDD e número.' });
 
 	if (corpo.aceitouTermos !== true) {
-		return res
-			.status(400)
-			.json({
-				erro: 'É preciso aceitar os Termos de Uso e a Política de Privacidade.',
-			});
+		return res.status(400).json({
+			erro: 'É preciso aceitar os Termos de Uso e a Política de Privacidade.',
+		});
 	}
 
 	try {
@@ -95,7 +94,7 @@ async function login(req, res) {
 
 	try {
 		const [linhas] = await db.execute(
-			'SELECT id, nome, email, senha_hash, perfil, ativo, versao_token FROM usuarios WHERE email = ?',
+			'SELECT id, nome, email, senha_hash, perfil, cargo, ativo, versao_token FROM usuarios WHERE email = ?',
 			[email.toLowerCase()],
 		);
 		const usuario = linhas[0];
@@ -121,6 +120,8 @@ async function login(req, res) {
 				nome: usuario.nome,
 				email: usuario.email,
 				perfil: usuario.perfil,
+				cargo: usuario.cargo,
+				permissoes: permissoesDoCargo(usuario.cargo),
 			},
 		});
 	} catch (err) {
@@ -132,11 +133,14 @@ async function login(req, res) {
 async function me(req, res) {
 	try {
 		const [linhas] = await db.execute(
-			'SELECT id, nome, email, telefone, perfil FROM usuarios WHERE id = ? AND ativo = TRUE',
+			'SELECT id, nome, email, telefone, perfil, cargo FROM usuarios WHERE id = ? AND ativo = TRUE',
 			[req.usuario.id],
 		);
 		if (!linhas[0]) return res.status(401).json({ erro: 'Sessão inválida.' });
-		return res.json(linhas[0]);
+		return res.json({
+			...linhas[0],
+			permissoes: permissoesDoCargo(linhas[0].cargo),
+		});
 	} catch (err) {
 		console.error(err);
 		return res.status(500).json({ erro: 'Erro no servidor. Tente novamente.' });

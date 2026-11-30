@@ -6,18 +6,19 @@ async function detalhe(req, res) {
 	}
 
 	const id = Number(req.params.id);
-	const ehEquipe = ['admin', 'funcionario'].includes(req.usuario.perfil);
 
 	try {
 		const [[pedido]] = await db.execute(
-			`SELECT id, cliente_id, endereco_id, subtotal, frete, total, status, codigo_rastreio, criado_em
+			`SELECT id, cliente_id, endereco_id, subtotal, frete, total, status, codigo_rastreio, criado_em,
+              separado_em, enviado_em, entregue_em, cancelado_em
          FROM pedidos
-        WHERE id = ?${ehEquipe ? '' : ' AND cliente_id = ?'}`,
-			ehEquipe ? [id] : [id, req.usuario.id],
+        WHERE id = ? AND cliente_id = ?`,
+			[id, req.usuario.id],
 		);
 
-		if (!pedido)
+		if (!pedido) {
 			return res.status(404).json({ erro: 'Pedido não encontrado.' });
+		}
 
 		const [itens] = await db.execute(
 			`SELECT pi.id, pi.quantidade, pi.preco_unitario, pr.nome, pr.imagem_url, v.tamanho
@@ -62,9 +63,10 @@ async function detalhe(req, res) {
 			pagamento: pagamento ? { forma: pagamento.metodo, final: null } : null,
 			datas: {
 				pago: pagamento ? pagamento.pago_em : null,
-				em_separacao: null,
-				enviado: null,
-				entregue: null,
+				em_separacao: pedido.separado_em,
+				enviado: pedido.enviado_em,
+				entregue: pedido.entregue_em,
+				cancelado: pedido.cancelado_em,
 			},
 		});
 	} catch (erro) {
