@@ -1,0 +1,245 @@
+.contato-pagina {
+	background: #0a0a0a;
+}
+
+.contato {
+	padding: clamp(48px, 6vw, 96px) clamp(16px, 3vw, 40px);
+	color: var(--branco);
+	font-family: 'Space Mono', ui-monospace, 'Courier New', monospace;
+}
+
+.contato__inner {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+	align-items: start;
+	gap: clamp(40px, 6vw, 96px);
+	max-width: 1400px;
+	margin: 0 auto;
+}
+
+.contato__titulo {
+	margin: 0 0 36px;
+	font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+	font-size: clamp(26px, 2.6vw, 36px);
+	font-weight: 500;
+	text-transform: uppercase;
+}
+
+.contato__subtitulo {
+	margin: 36px 0 12px;
+	font-size: 12px;
+	font-weight: 700;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+}
+
+.contato__titulo + .contato__subtitulo {
+	margin-top: 0;
+}
+
+.contato__lista {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	margin: 0;
+	padding-left: 18px;
+	color: var(--cinza-200);
+	font-size: 13px;
+	line-height: 1.6;
+}
+
+.contato__link {
+	display: block;
+	width: fit-content;
+	margin-bottom: 6px;
+	color: inherit;
+	font-size: 13px;
+	text-decoration: underline;
+	text-decoration-color: rgba(255, 255, 255, 0.4);
+	text-underline-offset: 4px;
+	transition: text-decoration-color 0.2s;
+}
+
+.contato__link:hover {
+	text-decoration-color: currentColor;
+}
+
+.contato__horario {
+	max-width: 46ch;
+	margin: 8px 0 32px;
+	color: var(--cinza-200);
+	font-size: 13px;
+	line-height: 1.6;
+}
+
+.contato__whatsapp {
+	display: inline-block;
+	padding: 13px 22px;
+	background: var(--branco);
+	color: var(--preto);
+	font-size: 12px;
+	font-weight: 700;
+	letter-spacing: 0.08em;
+	text-decoration: none;
+	text-transform: uppercase;
+	transition: opacity 0.2s;
+}
+
+.contato__whatsapp:hover {
+	opacity: 0.85;
+}
+
+.contato__form {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	gap: 28px;
+	padding: clamp(28px, 4vw, 56px);
+	background: var(--branco);
+	color: var(--preto);
+	box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
+}
+
+.contato__form-titulo {
+	margin: 0 0 4px;
+	font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+	font-size: clamp(22px, 2.2vw, 30px);
+	font-weight: 500;
+	text-transform: uppercase;
+}
+
+.contato__campo {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+}
+
+.contato__campo label {
+	font-size: 11px;
+	font-weight: 700;
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+}
+
+.contato__campo label span {
+	margin-left: 2px;
+}
+
+.contato__campo input,
+.contato__campo textarea {
+	width: 100%;
+	padding: 8px 0;
+	background: none;
+	border: 0;
+	border-bottom: 1px solid var(--cinza-200);
+	border-radius: 0;
+	color: inherit;
+	font: inherit;
+	font-size: 14px;
+	transition: border-color 0.2s;
+}
+
+.contato__campo textarea {
+	min-height: 120px;
+	line-height: 1.6;
+	resize: vertical;
+}
+
+.contato__campo input::placeholder {
+	color: var(--cinza-400);
+	font-size: 12px;
+}
+
+.contato__campo input:focus,
+.contato__campo textarea:focus {
+	outline: none;
+	border-bottom-color: var(--preto);
+}
+
+.contato__campo.invalido input,
+.contato__campo.invalido textarea {
+	border-bottom-color: #b91c1c;
+}
+
+.contato__erro {
+	color: #b91c1c;
+	font-size: 11px;
+}
+
+.contato__contador {
+	align-self: flex-end;
+	color: var(--cinza-400);
+	font-size: 11px;
+}
+
+.contato__isca {
+	position: absolute;
+	left: -9999px;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+}
+
+.contato__enviar {
+	align-self: flex-start;
+	padding: 14px 28px;
+	background: var(--preto);
+	border: 1px solid var(--preto);
+	color: var(--branco);
+	font: inherit;
+	font-size: 12px;
+	font-weight: 700;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	cursor: pointer;
+	transition:
+		background-color 0.2s,
+		color 0.2s;
+}
+
+.contato__enviar:hover:not(:disabled) {
+	background: var(--branco);
+	color: var(--preto);
+}
+
+.contato__enviar:disabled {
+	opacity: 0.5;
+	cursor: default;
+}
+
+.contato__aviso {
+	margin: 0;
+	font-size: 12px;
+}
+
+.contato__aviso--sucesso {
+	color: #166534;
+}
+
+.contato__aviso--erro {
+	color: #b91c1c;
+}
+
+.contato__legal {
+	margin: 0;
+	color: var(--cinza-600);
+	font-size: 11px;
+	line-height: 1.6;
+}
+
+.contato__legal a {
+	color: inherit;
+	text-underline-offset: 3px;
+}
+
+.contato a:focus-visible,
+.contato button:focus-visible {
+	outline: 2px solid currentColor;
+	outline-offset: 3px;
+}
+
+@media (max-width: 860px) {
+	.contato__inner {
+		grid-template-columns: 1fr;
+	}
+}

@@ -134,3 +134,15 @@ CREATE TABLE pagamentos (
   CONSTRAINT chk_pagamentos_valor CHECK (valor >= 0),
   CONSTRAINT fk_pagamentos_pedido FOREIGN KEY (pedido_id) REFERENCES pedidos (id)
 );
+
+CREATE TABLE contato_mensagens (
+  id INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  nome VARCHAR(100) NOT NULL,
+  email VARCHAR(150) NOT NULL,
+  telefone VARCHAR(11) NULL,
+  mensagem VARCHAR(1000) NOT NULL,
+  lida BOOLEAN NOT NULL DEFAULT FALSE,
+  criado_em DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (id),
+  INDEX idx_contato_criado (criado_em)
+);

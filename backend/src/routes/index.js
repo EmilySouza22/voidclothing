@@ -4,13 +4,13 @@ const pool = require('../config/db');
 const router = Router();
 
 router.get('/health', async (req, res) => {
-  try {
-    await pool.query('SELECT 1');
-    res.json({ status: 'ok', api: 'ok', banco: 'ok' });
-  } catch (erro) {
-    console.error('Falha ao conectar no banco:', erro.message);
-    res.status(503).json({ status: 'erro', api: 'ok', banco: 'falha' });
-  }
+	try {
+		await pool.query('SELECT 1');
+		res.json({ status: 'ok', api: 'ok', banco: 'ok' });
+	} catch (erro) {
+		console.error('Falha ao conectar no banco:', erro.message);
+		res.status(503).json({ status: 'erro', api: 'ok', banco: 'falha' });
+	}
 });
 
 router.use('/auth', require('./auth.routes'));
@@ -22,5 +22,6 @@ router.use('/pagamentos', require('./pagamentos.routes'));
 router.use('/clientes', require('./clientes.routes'));
 router.use('/dashboard', require('./dashboard.routes'));
 router.use('/admin', require('./admin.routes'));
+router.use('/contato', require('./contato.routes'));
 
 module.exports = router;
