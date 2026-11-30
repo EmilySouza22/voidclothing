@@ -13,6 +13,7 @@ const limiteCatalogo = rateLimit({
 });
 
 router.get('/filtros', limiteCatalogo, produtos.filtros);
+router.get('/:id', limiteCatalogo, produtos.detalhe);
 router.get('/', limiteCatalogo, produtos.listar);
 
 module.exports = router;

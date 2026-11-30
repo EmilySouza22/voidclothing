@@ -377,4 +377,93 @@ async function filtros(req, res) {
 	}
 }
 
-module.exports = { listar, filtros };
+function posicaoTamanho(tamanho) {
+	const i = ORDEM_TAMANHOS.indexOf(tamanho.toUpperCase());
+	return i === -1 ? ORDEM_TAMANHOS.length : i;
+}
+
+async function detalhe(req, res) {
+	if (!/^\d{1,10}$/.test(req.params.id)) {
+		return res.status(404).json({ erro: 'Produto não encontrado.' });
+	}
+
+	const id = Number(req.params.id);
+
+	try {
+		const [[produto]] = await pool.query(
+			`SELECT p.id, p.nome, p.descricao, p.preco, p.preco_promocional, p.imagem_url, p.genero, p.categoria_id,
+              c.nome AS categoria, co.id AS colecao_id, co.nome AS colecao_nome
+         FROM produtos p
+         JOIN categorias c ON c.id = p.categoria_id
+         LEFT JOIN colecoes co ON co.id = p.colecao_id AND co.ativa = TRUE
+        WHERE p.id = ? AND p.ativo = TRUE`,
+			[id],
+		);
+
+		if (!produto)
+			return res.status(404).json({ erro: 'Produto não encontrado.' });
+
+		const [variacoes] = await pool.query(
+			'SELECT id, tamanho, cor, cor_hex, estoque FROM produto_variacoes WHERE produto_id = ?',
+			[id],
+		);
+
+		const [relacionados] = await pool.query(
+			`SELECT id, nome, preco, preco_promocional, imagem_url,
+              COALESCE(preco_promocional, preco) AS preco_final
+         FROM produtos
+        WHERE ativo = TRUE AND id <> ? AND categoria_id = ?
+        ORDER BY criado_em DESC
+        LIMIT 4`,
+			[id, produto.categoria_id],
+		);
+
+		const ordenadas = [...variacoes].sort(
+			(a, b) =>
+				a.cor.localeCompare(b.cor) ||
+				posicaoTamanho(a.tamanho) - posicaoTamanho(b.tamanho),
+		);
+
+		return res.json({
+			id: produto.id,
+			nome: produto.nome,
+			descricao: produto.descricao,
+			preco: Number(produto.preco),
+			precoPromocional:
+				produto.preco_promocional === null
+					? null
+					: Number(produto.preco_promocional),
+			precoFinal: Number(produto.preco_promocional ?? produto.preco),
+			imagem: produto.imagem_url,
+			genero: produto.genero,
+			categoria: produto.categoria,
+			colecao: produto.colecao_id
+				? { id: produto.colecao_id, nome: produto.colecao_nome }
+				: null,
+			variacoes: ordenadas.map((v) => ({
+				id: v.id,
+				tamanho: v.tamanho,
+				cor: v.cor,
+				corHex: HEX_VALIDO.test(v.cor_hex || '') ? v.cor_hex : null,
+				disponivel: v.estoque > 0,
+				ultimas: v.estoque > 0 && v.estoque <= 3,
+			})),
+			relacionados: relacionados.map((r) => ({
+				id: r.id,
+				nome: r.nome,
+				preco: Number(r.preco),
+				precoPromocional:
+					r.preco_promocional === null ? null : Number(r.preco_promocional),
+				precoFinal: Number(r.preco_final),
+				imagem: r.imagem_url,
+			})),
+		});
+	} catch (erro) {
+		console.error('Erro ao carregar produto:', erro);
+		return res
+			.status(500)
+			.json({ erro: 'Não foi possível carregar o produto.' });
+	}
+}
+
+module.exports = { listar, filtros, detalhe };
