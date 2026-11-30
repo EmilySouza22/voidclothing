@@ -47,13 +47,6 @@
   letter-spacing: 0;
 } */
 
-.rodape {
-  border-top: var(--borda);
-  padding: var(--espaco-8) 0;
-  color: var(--cinza-600);
-  font-size: 0.85rem;
-}
-
 .btn {
   display: inline-flex;
   align-items: center;

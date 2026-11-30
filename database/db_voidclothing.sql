@@ -56,6 +56,7 @@ CREATE TABLE produtos (
   imagem_url VARCHAR(255) NULL,
   categoria_id INT UNSIGNED NOT NULL,
   colecao_id INT UNSIGNED NULL,
+  genero ENUM('masculino', 'feminino', 'unissex') NOT NULL DEFAULT 'unissex',
   ativo BOOLEAN NOT NULL DEFAULT TRUE,
   criado_em DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (id),
@@ -70,9 +71,11 @@ CREATE TABLE produto_variacoes (
   produto_id INT UNSIGNED NOT NULL,
   tamanho VARCHAR(10) NOT NULL,
   cor VARCHAR(30) NOT NULL,
+  cor_hex CHAR(7) NULL,
   estoque INT UNSIGNED NOT NULL DEFAULT 0,
   PRIMARY KEY (id),
   CONSTRAINT uq_variacao UNIQUE (produto_id, tamanho, cor),
+  CONSTRAINT chk_variacoes_cor_hex CHECK (cor_hex IS NULL OR cor_hex REGEXP '^#[0-9A-Fa-f]{6}$'),
   CONSTRAINT fk_variacoes_produto FOREIGN KEY (produto_id) REFERENCES produtos (id)
 );
 
