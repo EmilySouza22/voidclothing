@@ -1,0 +1,171 @@
+.af {
+	display: flex;
+	flex-direction: column;
+	gap: 20px;
+	transition: opacity 0.2s;
+}
+
+.af.carregando {
+	opacity: 0.55;
+}
+
+.af__periodo {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-end;
+	gap: 10px;
+}
+
+.af__kpis {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+	gap: 14px;
+}
+
+.af__kpi {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	padding: 16px 18px;
+}
+
+.af__kpi > span:first-child {
+	color: var(--admin-texto-suave);
+	font-size: 0.78rem;
+}
+
+.af__kpi strong {
+	font-size: 1.35rem;
+	font-weight: 800;
+	letter-spacing: -0.01em;
+}
+
+.af__kpi--destaque {
+	background: #111;
+	border-color: #111;
+	color: #fff;
+}
+
+.af__kpi--destaque > span:first-child,
+.af__kpi--destaque .af__variacao {
+	color: rgba(255, 255, 255, 0.7);
+}
+
+.af__kpi--destaque .af__variacao--sobe {
+	color: #86efac;
+}
+
+.af__kpi--destaque .af__variacao--desce {
+	color: #fca5a5;
+}
+
+.af__variacao {
+	color: var(--admin-texto-suave);
+	font-size: 0.72rem;
+	font-weight: 600;
+}
+
+.af__variacao--sobe {
+	color: #1a9c3f;
+}
+
+.af__variacao--desce {
+	color: #c42727;
+}
+
+.af__grafico {
+	display: block;
+	width: 100%;
+	height: auto;
+}
+
+.af__grade {
+	stroke: #ececec;
+	stroke-width: 1;
+}
+
+.af__eixo {
+	fill: var(--admin-texto-suave);
+	font-size: 11px;
+}
+
+.af__barra {
+	fill: #111;
+	transition: opacity 0.15s;
+}
+
+.af__barra:hover {
+	opacity: 0.7;
+}
+
+.af__ranking {
+	display: flex;
+	flex-direction: column;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.af__ranking li {
+	display: grid;
+	grid-template-columns: 24px 44px minmax(0, 1fr) auto;
+	align-items: center;
+	gap: 12px;
+	padding: 10px 0;
+	border-bottom: 1px solid #f0f0f0;
+	font-size: 0.82rem;
+}
+
+.af__ranking li:last-child {
+	border-bottom: 0;
+}
+
+.af__posicao {
+	color: var(--admin-texto-suave);
+	font-weight: 700;
+	text-align: center;
+}
+
+.af__metodos {
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.af__metodos li {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	font-size: 0.82rem;
+}
+
+.af__metodo-topo {
+	display: flex;
+	justify-content: space-between;
+	gap: 12px;
+}
+
+.af__trilho {
+	display: block;
+	height: 8px;
+	overflow: hidden;
+	background: var(--admin-suave);
+	border-radius: 999px;
+}
+
+.af__trilho span {
+	display: block;
+	height: 100%;
+	background: #111;
+	border-radius: 999px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.af,
+	.af__barra {
+		transition: none;
+	}
+}
