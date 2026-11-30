@@ -718,3 +718,9 @@
 		display: none;
 	}
 }
+
+.painel.painel--embutido {
+	display: block;
+	padding: 0;
+	background: transparent;
+}

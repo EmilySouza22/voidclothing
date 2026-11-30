@@ -1,0 +1,386 @@
+.admin {
+	--admin-menu: 248px;
+	--admin-fonte: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+	--admin-borda: #e8e8e8;
+	--admin-suave: #f3f3f3;
+	--admin-texto-suave: #6b6b6b;
+
+	display: grid;
+	grid-template-columns: var(--admin-menu) minmax(0, 1fr);
+	grid-template-rows: 64px minmax(0, 1fr);
+	min-height: 100vh;
+	background: #f6f6f6;
+	color: #111;
+	font-family: var(--admin-fonte);
+	transition: grid-template-columns 0.25s ease;
+}
+
+.admin--recolhido {
+	--admin-menu: 76px;
+}
+
+.admin svg {
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 1.8;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+
+.admin__topo {
+	position: sticky;
+	top: 0;
+	z-index: 30;
+	grid-column: 1 / -1;
+	display: flex;
+	align-items: center;
+	gap: 16px;
+	padding: 0 16px;
+	background: #fff;
+	border-bottom: 1px solid var(--admin-borda);
+}
+
+.admin__alternar {
+	display: grid;
+	flex-shrink: 0;
+	place-items: center;
+	width: 40px;
+	height: 40px;
+	padding: 0;
+	background: none;
+	border: 1px solid var(--admin-borda);
+	border-radius: 9px;
+	color: inherit;
+	cursor: pointer;
+	transition: background-color 0.15s;
+}
+
+.admin__alternar:hover {
+	background: var(--admin-suave);
+}
+
+.admin__alternar svg {
+	width: 18px;
+	height: 18px;
+}
+
+.admin__marca {
+	display: flex;
+	align-items: center;
+}
+
+.admin__marca img {
+	display: block;
+	width: auto;
+	height: 22px;
+}
+
+.admin__ver-loja {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	margin-left: auto;
+	color: var(--admin-texto-suave);
+	font-size: 0.82rem;
+	font-weight: 500;
+	text-decoration: none;
+	transition: color 0.15s;
+}
+
+.admin__ver-loja:hover {
+	color: #111;
+}
+
+.admin__ver-loja svg {
+	width: 16px;
+	height: 16px;
+}
+
+.admin__menu {
+	position: sticky;
+	top: 64px;
+	display: flex;
+	flex-direction: column;
+	gap: 14px;
+	height: calc(100vh - 64px);
+	padding: 16px 14px;
+	overflow-x: hidden;
+	overflow-y: auto;
+	background: #fff;
+	border-right: 1px solid var(--admin-borda);
+}
+
+.admin__usuario {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	padding: 4px 4px 14px;
+	border-bottom: 1px solid var(--admin-borda);
+}
+
+.admin__inicial {
+	display: grid;
+	flex-shrink: 0;
+	place-items: center;
+	width: 38px;
+	height: 38px;
+	background: #111;
+	border-radius: 50%;
+	color: #fff;
+	font-size: 0.95rem;
+	font-weight: 700;
+}
+
+.admin__usuario-texto {
+	display: flex;
+	flex-direction: column;
+	min-width: 0;
+}
+
+.admin__usuario-texto strong {
+	overflow: hidden;
+	font-size: 0.9rem;
+	font-weight: 700;
+	line-height: 1.2;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.admin__usuario-texto small {
+	color: var(--admin-texto-suave);
+	font-size: 0.72rem;
+}
+
+.admin__lista {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.admin__item {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	width: 100%;
+	padding: 10px 12px;
+	background: transparent;
+	border: 0;
+	border-radius: 9px;
+	color: #111;
+	font: inherit;
+	font-size: 0.88rem;
+	font-weight: 500;
+	text-align: left;
+	text-decoration: none;
+	white-space: nowrap;
+	cursor: pointer;
+	transition: background-color 0.15s;
+}
+
+.admin__item svg {
+	flex-shrink: 0;
+	width: 18px;
+	height: 18px;
+}
+
+.admin__item:hover {
+	background: var(--admin-suave);
+}
+
+.admin__item.ativo,
+.admin__item.ativo:hover {
+	background: #111;
+	color: #fff;
+	font-weight: 600;
+}
+
+.admin__rodape-menu {
+	margin-top: auto;
+	padding-top: 14px;
+	border-top: 1px solid var(--admin-borda);
+}
+
+.admin--recolhido .admin__menu {
+	padding: 16px 10px;
+}
+
+.admin--recolhido .admin__usuario {
+	justify-content: center;
+	padding: 4px 0 14px;
+}
+
+.admin--recolhido .admin__usuario-texto,
+.admin--recolhido .admin__item span {
+	display: none;
+}
+
+.admin--recolhido .admin__item {
+	justify-content: center;
+	padding: 10px 0;
+}
+
+.admin__fundo {
+	display: none;
+}
+
+.admin__conteudo {
+	min-width: 0;
+	padding: clamp(20px, 3vw, 32px);
+}
+
+.admin a:focus-visible,
+.admin button:focus-visible {
+	outline: 2px solid #111;
+	outline-offset: 2px;
+}
+
+.admin__carregando {
+	margin: 0;
+	color: var(--admin-texto-suave);
+	font-size: 0.88rem;
+}
+
+.admin__sem-acesso {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 14px;
+	max-width: 480px;
+	padding: 24px;
+	background: #fff;
+	border: 1px solid var(--admin-borda);
+	border-radius: 14px;
+}
+
+.admin__sem-acesso h1 {
+	margin: 0;
+	font-size: 1.6rem;
+	font-weight: 800;
+	letter-spacing: -0.02em;
+}
+
+.admin__sem-acesso p {
+	margin: 0;
+	color: var(--admin-texto-suave);
+	font-size: 0.88rem;
+	line-height: 1.6;
+}
+
+.admin__botao {
+	display: inline-block;
+	padding: 9px 18px;
+	background: #111;
+	border: 0;
+	border-radius: 10px;
+	color: #fff;
+	font: inherit;
+	font-size: 0.82rem;
+	font-weight: 600;
+	text-decoration: none;
+	cursor: pointer;
+	transition: opacity 0.15s;
+}
+
+.admin__botao:hover {
+	opacity: 0.85;
+}
+
+.admin-pagina__topo {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: 16px;
+	margin-bottom: 24px;
+}
+
+.admin-pagina__titulo {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	margin: 0;
+	font-size: 2rem;
+	font-weight: 800;
+	letter-spacing: -0.02em;
+	line-height: 1.1;
+}
+
+.admin-pagina__titulo svg {
+	flex-shrink: 0;
+	width: 14px;
+	height: 14px;
+	fill: currentColor;
+	stroke: none;
+	animation: estrela-brilho 3.2s ease-in-out infinite;
+}
+
+.admin-pagina__subtitulo {
+	margin: 6px 0 0;
+	color: var(--admin-texto-suave);
+	font-size: 0.88rem;
+}
+
+@media (max-width: 900px) {
+	.admin,
+	.admin--recolhido {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.admin__menu,
+	.admin--recolhido .admin__menu {
+		position: fixed;
+		top: 64px;
+		bottom: 0;
+		left: 0;
+		z-index: 40;
+		width: 260px;
+		height: auto;
+		padding: 16px 14px;
+		transform: translateX(-100%);
+		transition: transform 0.25s ease;
+	}
+
+	.admin--aberto .admin__menu {
+		transform: none;
+	}
+
+	.admin--recolhido .admin__usuario {
+		justify-content: flex-start;
+		padding: 4px 4px 14px;
+	}
+
+	.admin--recolhido .admin__usuario-texto {
+		display: flex;
+	}
+
+	.admin--recolhido .admin__item {
+		justify-content: flex-start;
+		padding: 10px 12px;
+	}
+
+	.admin--recolhido .admin__item span {
+		display: inline;
+	}
+
+	.admin__fundo {
+		position: fixed;
+		inset: 64px 0 0;
+		z-index: 35;
+		display: block;
+		background: rgba(0, 0, 0, 0.4);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.admin,
+	.admin__menu {
+		transition: none;
+	}
+
+	.admin-pagina__titulo svg {
+		animation: none;
+	}
+}
