@@ -22,6 +22,9 @@ import AdminCategorias from './pages/admin/Categorias';
 import AdminEstoque from './pages/admin/Estoque';
 import AdminPedidos from './pages/admin/Pedidos';
 import AdminClientes from './pages/admin/Clientes';
+import Sobre from './pages/Sobre';
+import Contato from './pages/Contato';
+import Faq from './pages/Faq';
 
 const EQUIPE = ['admin', 'funcionario'];
 
@@ -35,9 +38,9 @@ export default function App() {
 				<Route path="/login" element={<Login />} />
 				<Route path="/cadastro" element={<Cadastro />} />
 				<Route path="/exemplo" element={<Exemplo />} />
-				<Route path="/sobre" element={<PaginaEmConstrucao />} />
-				<Route path="/contato" element={<PaginaEmConstrucao />} />
-				<Route path="/faq" element={<PaginaEmConstrucao />} />
+				<Route path="/sobre" element={<Sobre />} />
+				<Route path="/contato" element={<Contato />} />
+				<Route path="/faq" element={<Faq />} />
 				<Route path="/trocas" element={<PaginaEmConstrucao />} />
 				<Route
 					path="/politica-de-privacidade"
