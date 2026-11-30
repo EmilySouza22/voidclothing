@@ -17,18 +17,32 @@ const LIMITE_MAXIMO = 24;
 const PAGINA_MAXIMA = 500;
 const ITENS_MAXIMOS = 12;
 
-class ParametroInvalido extends Error {}
+const PADRAO_TEXTO = /^[\p{L}\p{N}][\p{L}\p{N} -]*$/u;
+const PADRAO_TAMANHO = /^[\p{L}\p{N}]{1,5}$/u;
+const REPETICAO = /(.)\1{4,}/u;
+const BUSCA_MIN = 2;
+const BUSCA_MAX = 50;
+const PALAVRAS_MAX = 6;
+const PALAVRA_MAX = 25;
+const MENSAGEM_BUSCA =
+	'Busca inválida. Use apenas letras, números, espaços e hífen.';
+
+class ParametroInvalido extends Error {
+	constructor(mensagem = 'Filtros inválidos') {
+		super(mensagem);
+	}
+}
 
 function lerTexto(valor, maximo) {
 	if (valor === undefined || valor === '') return null;
 	if (typeof valor !== 'string') throw new ParametroInvalido();
-	const limpo = valor.trim();
+	const limpo = valor.normalize('NFC').trim();
 	if (!limpo) return null;
 	if (limpo.length > maximo) throw new ParametroInvalido();
 	return limpo;
 }
 
-function lerLista(valor, maximoPorItem) {
+function lerLista(valor, maximoPorItem, padrao) {
 	const texto = lerTexto(valor, (maximoPorItem + 1) * ITENS_MAXIMOS);
 	if (texto === null) return [];
 	const itens = [
@@ -39,13 +53,37 @@ function lerLista(valor, maximoPorItem) {
 				.filter(Boolean),
 		),
 	];
+	if (itens.length > ITENS_MAXIMOS) throw new ParametroInvalido();
 	if (
-		itens.length > ITENS_MAXIMOS ||
-		itens.some((item) => item.length > maximoPorItem)
+		itens.some(
+			(item) => item.length > maximoPorItem || (padrao && !padrao.test(item)),
+		)
 	) {
 		throw new ParametroInvalido();
 	}
 	return itens;
+}
+
+function lerBusca(valor) {
+	if (valor === undefined || valor === '') return null;
+	if (typeof valor !== 'string' || valor.length > BUSCA_MAX * 2) {
+		throw new ParametroInvalido(MENSAGEM_BUSCA);
+	}
+
+	const texto = valor.normalize('NFC').replace(/\s+/g, ' ').trim();
+	if (!texto) return null;
+
+	const palavras = texto.split(' ');
+	const invalida =
+		texto.length < BUSCA_MIN ||
+		texto.length > BUSCA_MAX ||
+		!PADRAO_TEXTO.test(texto) ||
+		REPETICAO.test(texto) ||
+		palavras.length > PALAVRAS_MAX ||
+		palavras.some((palavra) => palavra.length > PALAVRA_MAX);
+
+	if (invalida) throw new ParametroInvalido(MENSAGEM_BUSCA);
+	return texto;
 }
 
 function paraInteiro(texto, maximo = 2147483647) {
@@ -85,16 +123,16 @@ function lerFiltros(query) {
 	if (generos.some((g) => !GENEROS.includes(g))) throw new ParametroInvalido();
 
 	const filtros = {
-		categorias: lerLista(query.categoria, 60),
+		categorias: lerLista(query.categoria, 60, PADRAO_TEXTO),
 		colecoes: lerLista(query.colecao, 10).map((id) => paraInteiro(id)),
 		generos,
-		tamanhos: lerLista(query.tamanho, 10),
-		cores: lerLista(query.cor, 30),
+		tamanhos: lerLista(query.tamanho, 5, PADRAO_TAMANHO),
+		cores: lerLista(query.cor, 30, PADRAO_TEXTO),
 		precoMin: lerPreco(query.precoMin),
 		precoMax: lerPreco(query.precoMax),
 		novidades: lerBooleano(query.novidades),
 		promocao: lerBooleano(query.promocao),
-		busca: lerTexto(query.busca, 60),
+		busca: lerBusca(query.busca),
 		ordem: ordem && Object.hasOwn(ORDENS, ordem) ? ordem : 'novidades',
 		pagina: lerInteiro(query.pagina, PAGINA_MAXIMA) || 1,
 		limite: lerInteiro(query.limite, LIMITE_MAXIMO) || LIMITE_PADRAO,
@@ -201,7 +239,7 @@ async function listar(req, res) {
 		filtros = lerFiltros(req.query);
 	} catch (erro) {
 		if (erro instanceof ParametroInvalido) {
-			return res.status(400).json({ erro: 'Filtros inválidos' });
+			return res.status(400).json({ erro: erro.message });
 		}
 		console.error('Erro ao ler filtros do catálogo:', erro);
 		return res

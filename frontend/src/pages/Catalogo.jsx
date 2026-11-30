@@ -41,6 +41,22 @@ const OPCOES_VAZIAS = {
 };
 
 const HEX_VALIDO = /^#[0-9a-f]{6}$/i;
+const BUSCA_MAX = 50;
+const CARACTERES_PROIBIDOS = /[^\p{L}\p{N} -]/gu;
+const PADRAO_BUSCA = /^[\p{L}\p{N}][\p{L}\p{N} -]*$/u;
+const REPETICAO = /(.)\1{4,}/u;
+
+function validarBusca(texto) {
+	if (!texto) return '';
+	if (texto.length < 2) return 'Digite pelo menos 2 caracteres.';
+	if (!PADRAO_BUSCA.test(texto))
+		return 'Use apenas letras, números, espaços e hífen.';
+	if (REPETICAO.test(texto)) return 'Busca inválida.';
+	const palavras = texto.split(' ');
+	if (palavras.length > 6 || palavras.some((p) => p.length > 25))
+		return 'Busca muito longa.';
+	return '';
+}
 
 const formatoPreco = new Intl.NumberFormat('pt-BR', {
 	style: 'currency',
@@ -188,6 +204,7 @@ export default function Catalogo() {
 	const [erro, setErro] = useState('');
 	const [painelAberto, setPainelAberto] = useState(false);
 	const [busca, setBusca] = useState('');
+	const [erroBusca, setErroBusca] = useState('');
 
 	const consulta = useMemo(() => {
 		const obj = {};
@@ -298,12 +315,30 @@ export default function Catalogo() {
 
 	function buscar(e) {
 		e.preventDefault();
-		alterar({ busca: busca.trim().slice(0, 60) });
+		const limpo = busca.trim();
+		const mensagem = validarBusca(limpo);
+		if (mensagem) {
+			setErroBusca(mensagem);
+			return;
+		}
+		setErroBusca('');
+		alterar({ busca: limpo || null });
 	}
 
 	function limparBusca() {
 		setBusca('');
+		setErroBusca('');
 		alterar({ busca: null });
+	}
+
+	function digitarBusca(valor) {
+		setBusca(
+			valor
+				.replace(CARACTERES_PROIBIDOS, '')
+				.replace(/\s{2,}/g, ' ')
+				.slice(0, BUSCA_MAX),
+		);
+		setErroBusca('');
 	}
 
 	const titulo = useMemo(() => {
@@ -319,7 +354,7 @@ export default function Catalogo() {
 			);
 			if (categoria) return categoria.nome;
 		}
-		if (consulta.busca) return `Busca: ${consulta.busca}`;
+		if (consulta.busca) return 'Busca';
 		if (consulta.promocao === '1') return 'Promoções';
 		if (consulta.novidades === '1' || consulta.ordem === 'novidades')
 			return 'Novidades';
@@ -344,6 +379,11 @@ export default function Catalogo() {
 							<path d="M12 0C12.8 7.6 16.4 11.2 24 12C16.4 12.8 12.8 16.4 12 24C11.2 16.4 7.6 12.8 0 12C7.6 11.2 11.2 7.6 12 0Z" />
 						</svg>
 						<h1 className="catalogo__titulo">{titulo}</h1>
+						{consulta.busca && !validarBusca(consulta.busca) && (
+							<span className="catalogo__termo" title={consulta.busca}>
+								“{consulta.busca}”
+							</span>
+						)}
 						{paginacao && (
 							<>
 								<span className="catalogo__divisor" aria-hidden="true">
@@ -358,7 +398,12 @@ export default function Catalogo() {
 					</div>
 
 					<div className="catalogo__controles">
-						<form className="catalogo__busca" role="search" onSubmit={buscar}>
+						<form
+							className={`catalogo__busca${erroBusca ? ' invalida' : ''}`}
+							role="search"
+							onSubmit={buscar}
+							noValidate
+						>
 							<svg
 								className="catalogo__busca-icone"
 								viewBox="0 0 24 24"
@@ -370,11 +415,15 @@ export default function Catalogo() {
 							<input
 								type="search"
 								value={busca}
-								maxLength={60}
+								maxLength={BUSCA_MAX}
 								enterKeyHint="search"
+								autoComplete="off"
+								spellCheck={false}
 								placeholder="Buscar produtos"
 								aria-label="Buscar produtos"
-								onChange={(e) => setBusca(e.target.value)}
+								aria-invalid={Boolean(erroBusca)}
+								aria-describedby={erroBusca ? 'erro-busca' : undefined}
+								onChange={(e) => digitarBusca(e.target.value)}
 							/>
 							{busca && (
 								<button
@@ -387,6 +436,15 @@ export default function Catalogo() {
 										<path d="M6 6l12 12M18 6 6 18" />
 									</svg>
 								</button>
+							)}
+							{erroBusca && (
+								<span
+									id="erro-busca"
+									className="catalogo__busca-erro"
+									role="alert"
+								>
+									{erroBusca}
+								</span>
 							)}
 						</form>
 

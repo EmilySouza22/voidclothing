@@ -178,6 +178,39 @@
 	height: 14px;
 }
 
+.catalogo__cabecalho {
+	min-width: 0;
+}
+
+.catalogo__titulo,
+.catalogo__nome {
+	overflow-wrap: anywhere;
+}
+
+.catalogo__termo {
+	max-width: min(320px, 60vw);
+	overflow: hidden;
+	color: var(--cinza-600);
+	font-size: 13px;
+	letter-spacing: 0.04em;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.catalogo__busca.invalida::after {
+	background: #b91c1c;
+	transform: scaleX(1);
+}
+
+.catalogo__busca-erro {
+	position: absolute;
+	top: calc(100% + 6px);
+	left: 0;
+	color: #b91c1c;
+	font-size: 11px;
+	letter-spacing: 0.02em;
+}
+
 .catalogo__ordem {
 	display: flex;
 	align-items: center;
