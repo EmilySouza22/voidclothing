@@ -1,407 +1,122 @@
-/* ===== Minha conta (segue o protótipo do Figma) ===== */
-
-.conta {
-  --conta-fundo: #f6f6f6;
-  --conta-tinta: #111111;
-  --conta-suave: #555555;
-  --conta-cinza: #ececec;
-  --conta-borda: #e2e2e2;
-
-  /* fundo claro de ponta a ponta; o conteúdo fica centralizado em 1120px */
-  background: var(--conta-fundo);
-  color: var(--conta-tinta);
-  min-height: 70vh;
-  padding: 40px max(24px, calc((100% - 1120px) / 2)) 80px;
-}
-
-/* ---------- Topo ---------- */
-.conta__topo {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 16px;
-  margin-bottom: 32px;
-}
-
-.conta__topo h1 {
-  margin: 0 0 6px;
-  font-size: clamp(2rem, 4vw, 2.75rem);
-  line-height: 1;
-  font-weight: 800;
-  text-transform: uppercase;
-  color: var(--conta-tinta);
-}
-
-.conta__topo p {
-  margin: 0;
-  font-size: 0.9rem;
-  color: var(--conta-suave);
-}
-
-.conta__botao {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 10px 16px;
-  border: 1px solid var(--conta-tinta);
-  border-radius: 6px;
-  background: #fff;
-  color: var(--conta-tinta);
-  font: inherit;
-  font-size: 0.8rem;
-  font-weight: 600;
-  cursor: pointer;
-  white-space: nowrap;
-  transition: background 0.15s, color 0.15s;
-}
-
-.conta__botao:hover {
-  background: var(--conta-tinta);
-  color: #fff;
-}
-
-/* ---------- Corpo: menu + conteúdo ---------- */
-.conta__corpo {
-  display: grid;
-  grid-template-columns: 220px minmax(0, 1fr);
-  align-items: start;
-}
-
-.conta__menu {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.conta__menu-item {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 12px 16px;
-  border-radius: 8px;
-  background: var(--conta-cinza);
-  color: var(--conta-tinta);
-  font-size: 0.85rem;
-  font-weight: 600;
-  text-decoration: none;
-  transition: background 0.15s;
-}
-
-a.conta__menu-item:hover {
-  background: #dcdcdc;
-}
-
-.conta__menu-item--ativo {
-  background: var(--conta-tinta);
-  color: #fff;
-}
-
-.conta__menu-item--off {
-  opacity: 0.55;
-  cursor: not-allowed;
-}
-
-.conta__conteudo {
-  margin-left: 32px;
-  padding-left: 32px;
-  border-left: 1px solid #d6d6d6;
-  min-width: 0;
-}
-
-/* ---------- Cartão do perfil ---------- */
 .conta__perfil {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto auto auto;
-  align-items: center;
-  gap: 24px;
-  padding: 28px;
-  border-radius: 10px;
-  background: var(--conta-cinza);
+	display: grid;
+	grid-template-columns: auto minmax(0, 1fr) auto;
+	align-items: center;
+	gap: clamp(20px, 3vw, 36px);
+	padding: clamp(20px, 3vw, 32px);
+	border: 1px solid var(--cinza-100);
 }
 
 .conta__avatar {
-  display: grid;
-  place-items: center;
-  width: 112px;
-  height: 112px;
-  border-radius: 50%;
-  background: #d8d8d8;
-  color: var(--conta-tinta);
+	display: grid;
+	place-items: center;
+	width: 88px;
+	height: 88px;
+	border: 1px solid var(--preto);
+	border-radius: 50%;
+	font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+	font-size: 34px;
+	letter-spacing: 0.04em;
 }
 
-/* silhueta preenchida, como no protótipo */
 .conta__avatar svg {
-  fill: currentColor;
+	width: 36px;
+	height: 36px;
+}
+
+.conta__dados {
+	min-width: 0;
 }
 
 .conta__nome {
-  margin: 0 0 4px;
-  font-size: 1.3rem;
-  font-weight: 800;
-  text-transform: none;
-  color: var(--conta-tinta);
+	margin: 0 0 4px;
+	font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+	font-size: clamp(22px, 2.2vw, 28px);
+	font-weight: 500;
+	overflow-wrap: anywhere;
 }
 
 .conta__email {
-  margin: 0 0 12px;
-  font-size: 0.85rem;
-  color: var(--conta-suave);
+	margin: 0 0 14px;
+	color: var(--cinza-600);
+	font-size: 12px;
+	overflow-wrap: anywhere;
 }
 
 .conta__editar {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 6px 12px;
-  border: 1px solid var(--conta-tinta);
-  border-radius: 6px;
-  background: transparent;
-  color: var(--conta-tinta);
-  font: inherit;
-  font-size: 0.75rem;
-  font-weight: 600;
+	padding: 8px 14px;
+	background: none;
+	border: 1px solid var(--preto);
+	color: var(--preto);
+	font: inherit;
+	font-size: 10px;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	cursor: pointer;
+	transition:
+		background-color 0.2s,
+		color 0.2s;
 }
 
-.conta__editar:disabled {
-  opacity: 0.7;
-  cursor: not-allowed;
+.conta__editar:hover {
+	background: var(--preto);
+	color: var(--branco);
 }
 
-.conta__stat {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 4px;
-  min-width: 120px;
-  align-self: stretch;
-  padding-left: 24px;
-  border-left: 1px solid #cdcdcd;
-  text-align: center;
+.conta__sucesso {
+	margin: 10px 0 0;
+	color: #15803d;
+	font-size: 11px;
 }
 
-.conta__stat strong {
-  font-size: 1.6rem;
-  line-height: 1;
-  font-weight: 800;
+.conta__numeros {
+	display: flex;
+	margin: 0;
 }
 
-.conta__stat span {
-  font-size: 0.78rem;
-  color: var(--conta-suave);
+.conta__numeros div {
+	display: flex;
+	flex-direction: column-reverse;
+	align-items: center;
+	gap: 6px;
+	min-width: 110px;
+	padding: 0 20px;
+	border-left: 1px solid var(--cinza-100);
 }
 
-/* ---------- Pedidos ---------- */
-.conta__pedidos-topo {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 16px;
-  margin: 32px 0 16px;
+.conta__numeros dt {
+	color: var(--cinza-600);
+	font-size: 10px;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
 }
 
-.conta__pedidos-topo h2 {
-  margin: 0;
-  font-size: 1.25rem;
-  font-weight: 800;
-  text-transform: uppercase;
-  color: var(--conta-tinta);
+.conta__numeros dd {
+	margin: 0;
+	font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+	font-size: 40px;
+	line-height: 1;
 }
 
-.conta__filtro {
-  padding: 8px 12px;
-  border: 1px solid #d6d6d6;
-  border-radius: 6px;
-  background: #fff;
-  color: var(--conta-tinta);
-  font: inherit;
-  font-size: 0.8rem;
-}
-
-.conta__lista {
-  display: grid;
-  gap: 12px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.conta__pedido {
-  display: grid;
-  grid-template-columns: 64px minmax(0, 1fr) 170px auto;
-  align-items: center;
-  gap: 20px;
-  padding: 12px 16px;
-  border: 1px solid var(--conta-borda);
-  border-radius: 10px;
-  background: #fff;
-}
-
-.conta__pedido-img {
-  width: 64px;
-  height: 64px;
-  overflow: hidden;
-  border-radius: 6px;
-  background: #ececec;
-}
-
-.conta__pedido-img img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.conta__pedido-info {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  min-width: 0;
-}
-
-.conta__pedido-info strong {
-  font-size: 0.95rem;
-}
-
-.conta__pedido-info span {
-  font-size: 0.8rem;
-  color: var(--conta-suave);
-}
-
-/* ---------- Status ---------- */
-.conta__status {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  justify-self: start;
-  padding: 6px 14px;
-  border-radius: 999px;
-  background: #e9e9e9;
-  color: var(--conta-tinta);
-  font-size: 0.78rem;
-  font-weight: 600;
-}
-
-.conta__status--entregue {
-  background: #d9efdc;
-  color: #1c6b33;
-}
-
-.conta__status--pendente {
-  background: #fbf0cf;
-  color: #7a5a00;
-}
-
-.conta__status--cancelado {
-  background: #f8dcdc;
-  color: #9b2222;
-}
-
-.conta__detalhes {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  color: var(--conta-tinta);
-  font-size: 0.8rem;
-  font-weight: 700;
-  text-decoration: none;
-  white-space: nowrap;
-}
-
-.conta__detalhes:hover {
-  text-decoration: underline;
-}
-
-/* ---------- Avisos (carregando, erro, vazio) ---------- */
-.conta__aviso {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 12px;
-  padding: 32px 16px;
-  text-align: center;
-  color: var(--conta-suave);
-}
-
-.conta__aviso p {
-  margin: 0;
-}
-
-.conta__aviso a {
-  color: var(--conta-tinta);
-  font-weight: 700;
-}
-
-/* ---------- Foco visível ---------- */
-.conta a:focus-visible,
-.conta button:focus-visible,
-.conta select:focus-visible {
-  outline: 2px solid var(--conta-tinta);
-  outline-offset: 2px;
-}
-
-/* ---------- Mobile ---------- */
 @media (max-width: 860px) {
-  .conta {
-    padding: 24px 16px 56px;
-  }
+	.conta__perfil {
+		grid-template-columns: auto minmax(0, 1fr);
+	}
 
-  .conta__topo {
-    flex-direction: column;
-  }
+	.conta__avatar {
+		width: 64px;
+		height: 64px;
+		font-size: 26px;
+	}
 
-  .conta__corpo {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 24px;
-  }
+	.conta__numeros {
+		grid-column: 1 / -1;
+		padding-top: 16px;
+		border-top: 1px solid var(--cinza-100);
+	}
 
-  .conta__menu {
-    flex-direction: row;
-    overflow-x: auto;
-    padding-bottom: 4px;
-  }
-
-  .conta__menu-item {
-    flex: 0 0 auto;
-    white-space: nowrap;
-  }
-
-  .conta__conteudo {
-    margin-left: 0;
-    padding-left: 0;
-    border-left: 0;
-  }
-
-  .conta__perfil {
-    grid-template-columns: auto minmax(0, 1fr);
-    padding: 20px;
-  }
-
-  .conta__avatar {
-    width: 80px;
-    height: 80px;
-  }
-
-  .conta__stat {
-    grid-column: span 1;
-    min-width: 0;
-    padding: 12px 0 0;
-    border-left: 0;
-    border-top: 1px solid #cdcdcd;
-  }
-
-  .conta__pedido {
-    grid-template-columns: 56px minmax(0, 1fr);
-    gap: 12px 16px;
-  }
-
-  .conta__pedido-img {
-    width: 56px;
-    height: 56px;
-  }
-
-  .conta__status,
-  .conta__detalhes {
-    grid-column: 2;
-  }
+	.conta__numeros div:first-child {
+		padding-left: 0;
+		border-left: 0;
+	}
 }
