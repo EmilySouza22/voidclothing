@@ -133,7 +133,7 @@ const MENU = [
   { nome: "Clientes", icone: "user", to: "/admin/clientes" },
   { nome: "Equipe", icone: "users", emBreve: true },
   { nome: "Fornecedores", icone: "truck", emBreve: true },
-  { nome: "Financeiro", icone: "dolar", emBreve: true },
+  { nome: "Financeiro", icone: "dolar", emBreve: true, soAdmin: true },
   { nome: "Configurações", icone: "engrenagem", emBreve: true },
 ];
 
@@ -297,19 +297,27 @@ function GraficoVendas({ dados }) {
 // ---------- Conteúdo do painel ----------
 
 function Visao({ dados, carregando }) {
+  // Quem decide se o financeiro aparece é o BACKEND (campo "financeiro").
+  // Para o funcionário, os valores nem chegam; aqui só escondemos os cartões vazios.
+  const financeiro = dados.financeiro === true;
+
   const kpis = [
-    { rotulo: "Total de vendas", icone: "carrinho", valor: moeda(dados.totalVendas), variacao: dados.variacaoVendas },
+    { rotulo: "Total de vendas", icone: "carrinho", valor: moeda(dados.totalVendas), variacao: dados.variacaoVendas, financeiro: true },
     { rotulo: "Pedidos realizados", icone: "box", valor: numero(dados.pedidosRealizados), variacao: dados.variacaoPedidos },
     { rotulo: "Novos clientes", icone: "users", valor: numero(dados.novosClientes), variacao: dados.variacaoClientes },
-    { rotulo: "Ticket médio", icone: "grafico", valor: moeda(dados.ticketMedio), variacao: dados.variacaoTicket },
-  ];
+    { rotulo: "Ticket médio", icone: "grafico", valor: moeda(dados.ticketMedio), variacao: dados.variacaoTicket, financeiro: true },
+  ].filter((k) => financeiro || !k.financeiro);
   const vendas = dados.vendasSemana ?? [];
   const recentes = dados.pedidosRecentes ?? [];
   const estoqueBaixo = dados.estoqueBaixo ?? [];
 
   return (
     <div className="painel__visao" aria-busy={carregando}>
-      <section className="painel__kpis" aria-label="Indicadores da loja">
+      <section
+        className="painel__kpis"
+        aria-label="Indicadores da loja"
+        style={financeiro ? undefined : { gridTemplateColumns: "repeat(2, minmax(0, 1fr))" }}
+      >
         {kpis.map((k) => (
           <article key={k.rotulo} className="painel__kpi">
             <div className="painel__kpi-topo">
@@ -322,15 +330,17 @@ function Visao({ dados, carregando }) {
         ))}
       </section>
 
-      <div className="painel__linha painel__linha--2">
-        <section className="painel__cartao">
-          <h2>Vendas nos últimos 7 dias</h2>
-          {vendas.length === 0 ? (
-            <p className="painel__vazio">Ainda não há vendas para mostrar.</p>
-          ) : (
-            <GraficoVendas dados={vendas} />
-          )}
-        </section>
+      <div className={financeiro ? "painel__linha painel__linha--2" : "painel__linha"}>
+        {financeiro && (
+          <section className="painel__cartao">
+            <h2>Vendas nos últimos 7 dias</h2>
+            {vendas.length === 0 ? (
+              <p className="painel__vazio">Ainda não há vendas para mostrar.</p>
+            ) : (
+              <GraficoVendas dados={vendas} />
+            )}
+          </section>
+        )}
 
         <section className="painel__cartao">
           <div className="painel__cartao-topo">
@@ -401,11 +411,13 @@ function Visao({ dados, carregando }) {
               <span>Ver pedidos</span>
               <Icone nome="seta" tamanho={16} />
             </Link>
-            <span className="painel__acao painel__acao--off" title="Em breve" aria-disabled="true">
-              <Icone nome="grafico" />
-              <span>Relatório financeiro</span>
-              <Icone nome="seta" tamanho={16} />
-            </span>
+            {financeiro && (
+              <span className="painel__acao painel__acao--off" title="Em breve" aria-disabled="true">
+                <Icone nome="grafico" />
+                <span>Relatório financeiro</span>
+                <Icone nome="seta" tamanho={16} />
+              </span>
+            )}
           </div>
         </section>
 
@@ -522,7 +534,7 @@ export default function Painel() {
         </div>
 
         <nav className="painel__menu" aria-label="Menu do painel administrativo">
-          {MENU.map((item) => {
+          {MENU.filter((item) => !item.soAdmin || usuario?.perfil === "admin").map((item) => {
             const conteudoItem = (
               <>
                 <Icone nome={item.icone} />
