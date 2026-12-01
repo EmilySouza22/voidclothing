@@ -2,6 +2,7 @@ import '../styles/navbar.css';
 import { useEffect, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+import api, { EVENTO_CARRINHO } from '../api/api';
 import IconeRede from './IconeRede';
 import { REDES } from '../constants/redes';
 
@@ -28,6 +29,9 @@ const MENUS = [
 
 const tirarFoco = () => document.activeElement?.blur();
 
+// Até 99 mostra o número; acima disso, "99+" (para caber na bolinha)
+const textoQuantidade = (n) => (n > 99 ? '99+' : String(n));
+
 export default function Navbar() {
 	const { estaLogado, ehEquipe, logout } = useAuth();
 	const navigate = useNavigate();
@@ -39,6 +43,7 @@ export default function Navbar() {
 	else if (estaLogado) destinoPerfil = '/minha-conta';
 
 	const [gavetaAberta, setGavetaAberta] = useState(false);
+	const [itensCarrinho, setItensCarrinho] = useState(0);
 	const [submenu, setSubmenu] = useState(null);
 
 	const submenuAtual = MENUS.find((m) => m.id === submenu);
@@ -56,6 +61,31 @@ export default function Navbar() {
 	useEffect(() => {
 		setGavetaAberta(false);
 	}, [location.key]);
+
+	// Quantidade de itens no carrinho: busca ao entrar, ao trocar de página
+	// e sempre que o carrinho muda (evento disparado pelo api.js).
+	useEffect(() => {
+		if (!estaLogado || ehEquipe) {
+			setItensCarrinho(0);
+			return undefined;
+		}
+
+		let ativo = true;
+		const buscar = () =>
+			api
+				.get('/carrinho', { silencioso: true })
+				.then(({ data }) => {
+					if (ativo) setItensCarrinho(data.resumo.quantidade);
+				})
+				.catch(() => { });
+
+		buscar();
+		window.addEventListener(EVENTO_CARRINHO, buscar);
+		return () => {
+			ativo = false;
+			window.removeEventListener(EVENTO_CARRINHO, buscar);
+		};
+	}, [estaLogado, ehEquipe, location.key]);
 
 	useEffect(() => {
 		const aoTeclar = (e) => {
@@ -145,11 +175,33 @@ export default function Navbar() {
 							<path d="M4.5 20c1.2-3.5 4-5 7.5-5s6.3 1.5 7.5 5" />
 						</svg>
 					</Link>
-					<Link to="/carrinho" className="navbar__icone" aria-label="Carrinho">
+					<Link
+						to="/minha-conta/favoritos"
+						className="navbar__icone"
+						aria-label="Favoritos"
+					>
+						<svg viewBox="0 0 24 24">
+							<path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20z" />
+						</svg>
+					</Link>
+					<Link
+						to="/carrinho"
+						className="navbar__icone navbar__carrinho"
+						aria-label={
+							itensCarrinho > 0
+								? `Carrinho, ${itensCarrinho} ${itensCarrinho === 1 ? 'item' : 'itens'}`
+								: 'Carrinho'
+						}
+					>
 						<svg viewBox="0 0 24 24">
 							<path d="M5.5 8h13l-1 12h-11z" />
 							<path d="M9 8V6.5a3 3 0 0 1 6 0V8" />
 						</svg>
+						{itensCarrinho > 0 && (
+							<span className="navbar__contador" aria-hidden="true">
+								{textoQuantidade(itensCarrinho)}
+							</span>
+						)}
 					</Link>
 				</div>
 			</div>
@@ -226,6 +278,7 @@ export default function Navbar() {
 								<span className="gaveta__titulo">Área do cliente</span>
 								<Link to="/meus-pedidos">Pedidos</Link>
 								<Link to="/minha-conta">Perfil</Link>
+								<Link to="/minha-conta/favoritos">Favoritos</Link>
 								<Link to="/trocas">Faça sua troca</Link>
 								{ehEquipe && (
 									<Link to="/admin" className="gaveta__admin">
