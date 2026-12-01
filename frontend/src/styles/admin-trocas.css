@@ -1,0 +1,104 @@
+/* ---------- Painel: trocas e devoluções ---------- */
+
+.atr__link {
+    background: none;
+    border: 0;
+    padding: 0;
+    font: inherit;
+    cursor: pointer;
+}
+
+.atr__detalhe {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    min-width: min(520px, 80vw);
+}
+
+.atr__produto {
+    display: flex;
+    gap: 14px;
+    align-items: center;
+}
+
+.atr__produto img {
+    width: 72px;
+    height: 72px;
+    object-fit: cover;
+    border-radius: 6px;
+    background: #f3f3f3;
+}
+
+.atr__produto div {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.atr__produto span,
+.atr__dados small {
+    color: #6b6b6b;
+    font-size: 0.8125rem;
+}
+
+.atr__produto a {
+    font-size: 0.8125rem;
+    text-decoration: underline;
+    color: inherit;
+}
+
+.atr__dados {
+    display: grid;
+    grid-template-columns: 110px 1fr;
+    gap: 8px 14px;
+    margin: 0;
+    font-size: 0.875rem;
+}
+
+.atr__dados dt {
+    color: #6b6b6b;
+}
+
+.atr__dados dd {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+}
+
+.atr__resposta {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 0.875rem;
+    font-weight: 600;
+}
+
+.atr__resposta small {
+    font-weight: 400;
+    color: #6b6b6b;
+}
+
+.atr__resposta textarea {
+    padding: 10px 12px;
+    border: 1px solid #d4d4d4;
+    border-radius: 6px;
+    font: inherit;
+    font-weight: 400;
+    resize: vertical;
+}
+
+.atr__acoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.atr__resposta-final {
+    margin: 0;
+    padding: 12px 14px;
+    background: #f3f3f3;
+    border-radius: 6px;
+    font-size: 0.875rem;
+}

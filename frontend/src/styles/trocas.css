@@ -211,4 +211,17 @@
 
 .troca__status--recusada {
     text-decoration: line-through;
-} 
+}
+
+.troca__historico li {
+    flex-wrap: wrap;
+}
+
+.troca__resposta {
+    flex-basis: 100%;
+    margin: 6px 0 0;
+    padding: 8px 12px;
+    background: var(--fundo-suave);
+    border-radius: var(--raio);
+    font-size: 0.8125rem;
+}

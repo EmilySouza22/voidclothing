@@ -337,6 +337,11 @@ export default function FormularioTroca() {
                                 <span className={`troca__status troca__status--${s.status}`}>
                                     {STATUS[s.status]}
                                 </span>
+                                {s.resposta && (
+                                    <p className="troca__resposta">
+                                        <strong>Resposta da Void:</strong> {s.resposta}
+                                    </p>
+                                )}
                             </li>
                         ))}
                     </ul>
@@ -344,4 +349,4 @@ export default function FormularioTroca() {
             )}
         </section>
     );
-} 
+}

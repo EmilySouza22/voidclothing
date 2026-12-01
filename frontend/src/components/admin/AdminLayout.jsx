@@ -26,6 +26,12 @@ const MENU = [
 		permissao: 'pedidos.ver',
 	},
 	{
+		nome: 'Trocas',
+		icone: 'troca',
+		para: '/admin/trocas',
+		permissao: 'trocas.ver',
+	},
+	{
 		nome: 'Produtos',
 		icone: 'tag',
 		para: '/admin/produtos',
@@ -109,7 +115,7 @@ export default function AdminLayout() {
 					permissoes: data.permissoes,
 				}),
 			)
-			.catch(() => {});
+			.catch(() => { });
 		return () => controle.abort();
 	}, [atualizarUsuario]);
 

@@ -36,6 +36,7 @@ import Enderecos from './pages/Enderecos';
 import PaginaDocumento from './components/PaginaDocumento';
 import Trocas from './pages/Trocas';
 import AdminPedidoDetalhe from './pages/admin/PedidoDetalhe';
+import AdminTrocas from './pages/admin/Trocas';
 import {
 	PRIVACIDADE,
 	POLITICA_FRETE,
@@ -104,6 +105,14 @@ export default function App() {
 						element={
 							<RequerPermissao permissao="pedidos.ver">
 								<AdminPedidos />
+							</RequerPermissao>
+						}
+					/>
+					<Route
+						path="/admin/trocas"
+						element={
+							<RequerPermissao permissao="trocas.ver">
+								<AdminTrocas />
 							</RequerPermissao>
 						}
 					/>
