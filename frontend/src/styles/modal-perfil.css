@@ -7,8 +7,9 @@
 	padding: 0;
 	background: var(--branco);
 	border: 0;
+	border-radius: 16px;
 	color: var(--preto);
-	font-family: 'Space Mono', ui-monospace, 'Courier New', monospace;
+	font-family: var(--fonte);
 	box-shadow: 0 30px 80px rgba(0, 0, 0, 0.35);
 }
 
@@ -21,7 +22,7 @@
 	flex-direction: column;
 	gap: 22px;
 	max-height: calc(100vh - 32px);
-	padding: clamp(24px, 4vw, 40px);
+	padding: clamp(24px, 4vw, 36px);
 	overflow-y: auto;
 }
 
@@ -34,11 +35,12 @@
 
 .modal-perfil__titulo {
 	margin: 0;
-	font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
-	font-size: 28px;
-	font-weight: 500;
-	line-height: 1;
-	text-transform: uppercase;
+	font-family: var(--fonte);
+	font-size: 22px;
+	font-weight: 700;
+	letter-spacing: -0.02em;
+	line-height: 1.2;
+	text-transform: none;
 }
 
 .modal-perfil__fechar {
@@ -48,15 +50,16 @@
 	width: 40px;
 	height: 40px;
 	padding: 0;
-	background: none;
-	border: 1px solid var(--cinza-200);
+	background: var(--branco);
+	border: 1px solid var(--borda-suave);
+	border-radius: var(--raio-botao);
 	color: inherit;
 	cursor: pointer;
-	transition: border-color 0.2s;
+	transition: background-color 0.15s;
 }
 
 .modal-perfil__fechar:hover {
-	border-color: var(--preto);
+	background: var(--fundo-suave);
 }
 
 .modal-perfil__fechar svg {
@@ -67,58 +70,55 @@
 .modal-perfil__aviso {
 	margin: 0;
 	color: #b91c1c;
-	font-size: 12px;
+	font-size: 13px;
 }
 
 .modal-perfil__duas {
 	display: grid;
 	grid-template-columns: 1fr 1fr;
-	gap: 20px 16px;
+	gap: 18px 16px;
 }
 
 .modal-perfil__campo {
 	display: flex;
 	flex-direction: column;
-	gap: 8px;
+	gap: 6px;
 }
 
 .modal-perfil__campo label {
-	font-size: 10px;
-	font-weight: 700;
-	letter-spacing: 0.1em;
-	text-transform: uppercase;
+	font-size: 12px;
+	font-weight: 600;
 }
 
 .modal-perfil__campo input {
 	width: 100%;
-	padding: 8px 0;
-	background: none;
-	border: 0;
-	border-bottom: 1px solid var(--cinza-200);
-	border-radius: 0;
+	height: 42px;
+	padding: 0 12px;
+	background: var(--branco);
+	border: 1px solid var(--borda-suave);
+	border-radius: var(--raio-botao);
 	color: inherit;
 	font: inherit;
-	font-size: 13px;
-	transition: border-color 0.2s;
+	font-size: 14px;
+	transition: border-color 0.15s;
 }
 
 .modal-perfil__campo input::placeholder {
 	color: var(--cinza-400);
-	font-size: 11px;
 }
 
 .modal-perfil__campo input:focus {
 	outline: none;
-	border-bottom-color: var(--preto);
+	border-color: var(--preto);
 }
 
 .modal-perfil__campo.invalido input {
-	border-bottom-color: #b91c1c;
+	border-color: #b91c1c;
 }
 
 .modal-perfil__erro {
 	color: #b91c1c;
-	font-size: 11px;
+	font-size: 12px;
 }
 
 .modal-perfil__grupo {
@@ -126,21 +126,19 @@
 	flex-direction: column;
 	gap: 16px;
 	padding-top: 20px;
-	border-top: 1px solid var(--cinza-100);
+	border-top: 1px solid var(--borda-suave);
 }
 
 .modal-perfil__grupo-titulo {
 	margin: 0;
-	font-size: 11px;
+	font-size: 14px;
 	font-weight: 700;
-	letter-spacing: 0.1em;
-	text-transform: uppercase;
 }
 
 .modal-perfil__grupo-dica {
 	margin: -8px 0 0;
-	color: var(--cinza-600);
-	font-size: 11px;
+	color: var(--texto-suave);
+	font-size: 13px;
 	line-height: 1.6;
 }
 
@@ -155,19 +153,18 @@
 	padding: 0;
 	background: none;
 	border: 0;
-	color: var(--cinza-600);
+	color: var(--texto-suave);
 	font: inherit;
-	font-size: 11px;
-	letter-spacing: 0.08em;
+	font-size: 13px;
+	font-weight: 600;
 	text-decoration: underline;
-	text-transform: uppercase;
 	text-underline-offset: 4px;
 	cursor: pointer;
 }
 
 .modal-perfil button:focus-visible {
 	outline: 2px solid var(--preto);
-	outline-offset: 3px;
+	outline-offset: 2px;
 }
 
 @media (max-width: 560px) {
