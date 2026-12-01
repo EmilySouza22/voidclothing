@@ -1,7 +1,6 @@
 DROP DATABASE IF EXISTS db_voidclothing;
 CREATE DATABASE db_voidclothing CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci;
 USE db_voidclothing;
-
 CREATE TABLE usuarios (
     id INT UNSIGNED NOT NULL AUTO_INCREMENT,
     nome VARCHAR(100) NOT NULL,
@@ -9,7 +8,13 @@ CREATE TABLE usuarios (
     senha_hash VARCHAR(255) NOT NULL,
     telefone VARCHAR(20) NULL,
     perfil ENUM('cliente', 'funcionario', 'admin') NOT NULL DEFAULT 'cliente',
-    cargo ENUM('direcao', 'financeiro', 'estoque', 'vendas', 'marketing') NULL,
+    cargo ENUM(
+        'direcao',
+        'financeiro',
+        'estoque',
+        'vendas',
+        'marketing'
+    ) NULL,
     ativo BOOLEAN NOT NULL DEFAULT TRUE,
     criado_em DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
     consentimento_em DATETIME NULL,
@@ -17,12 +22,20 @@ CREATE TABLE usuarios (
     PRIMARY KEY (id),
     CONSTRAINT uq_usuarios_email UNIQUE (email),
     CONSTRAINT chk_usuarios_cargo CHECK (
-        (perfil = 'cliente' AND cargo IS NULL)
-        OR (perfil = 'admin' AND cargo = 'direcao')
-        OR (perfil = 'funcionario' AND cargo IN ('financeiro', 'estoque', 'vendas', 'marketing'))
+        (
+            perfil = 'cliente'
+            AND cargo IS NULL
+        )
+        OR (
+            perfil = 'admin'
+            AND cargo = 'direcao'
+        )
+        OR (
+            perfil = 'funcionario'
+            AND cargo IN ('financeiro', 'estoque', 'vendas', 'marketing')
+        )
     )
 );
-
 CREATE TABLE enderecos (
     id INT UNSIGNED NOT NULL AUTO_INCREMENT,
     usuario_id INT UNSIGNED NOT NULL,
@@ -37,7 +50,6 @@ CREATE TABLE enderecos (
     PRIMARY KEY (id),
     CONSTRAINT fk_enderecos_usuario FOREIGN KEY (usuario_id) REFERENCES usuarios (id)
 );
-
 CREATE TABLE categorias (
     id INT UNSIGNED NOT NULL AUTO_INCREMENT,
     nome VARCHAR(60) NOT NULL,
@@ -45,7 +57,6 @@ CREATE TABLE categorias (
     PRIMARY KEY (id),
     CONSTRAINT uq_categorias_nome UNIQUE (nome)
 );
-
 CREATE TABLE colecoes (
     id INT UNSIGNED NOT NULL AUTO_INCREMENT,
     nome VARCHAR(60) NOT NULL,
@@ -57,7 +68,6 @@ CREATE TABLE colecoes (
     PRIMARY KEY (id),
     CONSTRAINT uq_colecoes_nome UNIQUE (nome)
 );
-
 CREATE TABLE produtos (
     id INT UNSIGNED NOT NULL AUTO_INCREMENT,
     nome VARCHAR(120) NOT NULL,
@@ -74,12 +84,14 @@ CREATE TABLE produtos (
     CONSTRAINT chk_produtos_preco CHECK (preco >= 0),
     CONSTRAINT chk_produtos_promo CHECK (
         preco_promocional IS NULL
-        OR (preco_promocional >= 0 AND preco_promocional <= preco)
+        OR (
+            preco_promocional >= 0
+            AND preco_promocional <= preco
+        )
     ),
     CONSTRAINT fk_produtos_categoria FOREIGN KEY (categoria_id) REFERENCES categorias (id),
     CONSTRAINT fk_produtos_colecao FOREIGN KEY (colecao_id) REFERENCES colecoes (id)
 );
-
 CREATE TABLE produto_variacoes (
     id INT UNSIGNED NOT NULL AUTO_INCREMENT,
     produto_id INT UNSIGNED NOT NULL,
@@ -89,10 +101,12 @@ CREATE TABLE produto_variacoes (
     estoque INT UNSIGNED NOT NULL DEFAULT 0,
     PRIMARY KEY (id),
     CONSTRAINT uq_variacao UNIQUE (produto_id, tamanho, cor),
-    CONSTRAINT chk_variacoes_cor_hex CHECK (cor_hex IS NULL OR cor_hex REGEXP '^#[0-9A-Fa-f]{6}$'),
+    CONSTRAINT chk_variacoes_cor_hex CHECK (
+        cor_hex IS NULL
+        OR cor_hex REGEXP '^#[0-9A-Fa-f]{6}$'
+    ),
     CONSTRAINT fk_variacoes_produto FOREIGN KEY (produto_id) REFERENCES produtos (id)
 );
-
 CREATE TABLE carrinho_itens (
     id INT UNSIGNED NOT NULL AUTO_INCREMENT,
     usuario_id INT UNSIGNED NOT NULL,
@@ -104,7 +118,6 @@ CREATE TABLE carrinho_itens (
     CONSTRAINT fk_carrinho_usuario FOREIGN KEY (usuario_id) REFERENCES usuarios (id) ON DELETE CASCADE,
     CONSTRAINT fk_carrinho_variacao FOREIGN KEY (variacao_id) REFERENCES produto_variacoes (id) ON DELETE CASCADE
 );
-
 CREATE TABLE pedidos (
     id INT UNSIGNED NOT NULL AUTO_INCREMENT,
     cliente_id INT UNSIGNED NOT NULL,
@@ -129,11 +142,14 @@ CREATE TABLE pedidos (
     PRIMARY KEY (id),
     INDEX idx_pedidos_status (status),
     INDEX idx_pedidos_criado (criado_em),
-    CONSTRAINT chk_pedidos_valores CHECK (subtotal >= 0 AND frete >= 0 AND total >= 0),
+    CONSTRAINT chk_pedidos_valores CHECK (
+        subtotal >= 0
+        AND frete >= 0
+        AND total >= 0
+    ),
     CONSTRAINT fk_pedidos_cliente FOREIGN KEY (cliente_id) REFERENCES usuarios (id),
     CONSTRAINT fk_pedidos_endereco FOREIGN KEY (endereco_id) REFERENCES enderecos (id)
 );
-
 CREATE TABLE pedido_itens (
     id INT UNSIGNED NOT NULL AUTO_INCREMENT,
     pedido_id INT UNSIGNED NOT NULL,
@@ -147,11 +163,15 @@ CREATE TABLE pedido_itens (
     CONSTRAINT fk_itens_pedido FOREIGN KEY (pedido_id) REFERENCES pedidos (id),
     CONSTRAINT fk_itens_variacao FOREIGN KEY (variacao_id) REFERENCES produto_variacoes (id)
 );
-
 CREATE TABLE pagamentos (
     id INT UNSIGNED NOT NULL AUTO_INCREMENT,
     pedido_id INT UNSIGNED NOT NULL,
-    metodo ENUM('pix', 'cartao_credito', 'cartao_debito', 'boleto') NOT NULL,
+    metodo ENUM(
+        'pix',
+        'cartao_credito',
+        'cartao_debito',
+        'boleto'
+    ) NOT NULL,
     status ENUM('pendente', 'aprovado', 'recusado', 'estornado') NOT NULL DEFAULT 'pendente',
     valor DECIMAL(10, 2) NOT NULL,
     pago_em DATETIME NULL,
@@ -163,7 +183,6 @@ CREATE TABLE pagamentos (
     CONSTRAINT fk_pagamentos_pedido FOREIGN KEY (pedido_id) REFERENCES pedidos (id),
     CONSTRAINT fk_pagamentos_confirmado_por FOREIGN KEY (confirmado_por) REFERENCES usuarios (id)
 );
-
 CREATE TABLE contato_mensagens (
     id INT UNSIGNED NOT NULL AUTO_INCREMENT,
     nome VARCHAR(100) NOT NULL,
@@ -175,7 +194,6 @@ CREATE TABLE contato_mensagens (
     PRIMARY KEY (id),
     INDEX idx_contato_criado (criado_em)
 );
-
 CREATE TABLE favoritos (
     usuario_id INT UNSIGNED NOT NULL,
     produto_id INT UNSIGNED NOT NULL,
@@ -184,7 +202,6 @@ CREATE TABLE favoritos (
     CONSTRAINT fk_favoritos_usuario FOREIGN KEY (usuario_id) REFERENCES usuarios (id) ON DELETE CASCADE,
     CONSTRAINT fk_favoritos_produto FOREIGN KEY (produto_id) REFERENCES produtos (id) ON DELETE CASCADE
 );
-
 CREATE TABLE registros_auditoria (
     id INT UNSIGNED NOT NULL AUTO_INCREMENT,
     usuario_id INT UNSIGNED NOT NULL,
@@ -198,7 +215,6 @@ CREATE TABLE registros_auditoria (
     INDEX idx_auditoria_criado (criado_em),
     CONSTRAINT fk_auditoria_usuario FOREIGN KEY (usuario_id) REFERENCES usuarios (id)
 );
-
 CREATE TABLE fornecedores (
     id INT UNSIGNED NOT NULL AUTO_INCREMENT,
     nome VARCHAR(120) NOT NULL,
@@ -213,7 +229,6 @@ CREATE TABLE fornecedores (
     PRIMARY KEY (id),
     CONSTRAINT uq_fornecedores_cnpj UNIQUE (cnpj)
 );
-
 CREATE TABLE configuracoes (
     id TINYINT UNSIGNED NOT NULL DEFAULT 1,
     nome_loja VARCHAR(60) NOT NULL DEFAULT 'Void Clothing',
@@ -237,4 +252,31 @@ CREATE TABLE configuracoes (
     CONSTRAINT fk_configuracoes_usuario FOREIGN KEY (atualizado_por) REFERENCES usuarios (id)
 );
 
-INSERT INTO configuracoes (id, telefone, whatsapp) VALUES (1, '99999999999', '5599999999999');
+INSERT INTO configuracoes (id, telefone, whatsapp)
+VALUES (1, '99999999999', '5599999999999');
+
+CREATE TABLE redefinicoes_senha (
+    id INT UNSIGNED NOT NULL AUTO_INCREMENT,
+    usuario_id INT UNSIGNED NOT NULL,
+    token_hash CHAR(64) NOT NULL,
+    expira_em DATETIME NOT NULL,
+    usado_em DATETIME NULL,
+    criado_em DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (id),
+    CONSTRAINT uq_redefinicoes_token UNIQUE (token_hash),
+    INDEX idx_redefinicoes_usuario (usuario_id, criado_em),
+    CONSTRAINT fk_redefinicoes_usuario FOREIGN KEY (usuario_id) REFERENCES usuarios (id) ON DELETE CASCADE
+);
+
+CREATE TABLE redefinicoes_senha (
+    id INT UNSIGNED NOT NULL AUTO_INCREMENT,
+    usuario_id INT UNSIGNED NOT NULL,
+    token_hash CHAR(64) NOT NULL,
+    expira_em DATETIME NOT NULL,
+    usado_em DATETIME NULL,
+    criado_em DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (id),
+    CONSTRAINT uq_redef_token UNIQUE (token_hash),
+    INDEX idx_redef_usuario (usuario_id),
+    CONSTRAINT fk_redef_usuario FOREIGN KEY (usuario_id) REFERENCES usuarios (id) ON DELETE CASCADE
+);
