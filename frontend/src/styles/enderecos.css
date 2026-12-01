@@ -229,3 +229,33 @@
 		grid-template-columns: 1fr;
 	}
 }
+
+/* ---------- Previsão de entrega ---------- */
+
+.enderecos__entrega {
+	display: flex;
+	align-items: flex-start;
+	gap: 8px;
+	margin-top: 8px;
+	padding: 10px 12px;
+	background: var(--fundo-suave);
+	border-radius: var(--raio);
+	font-size: 0.875rem;
+	line-height: 1.4;
+	color: var(--preto);
+}
+
+.enderecos__entrega svg {
+	flex: none;
+	width: 18px;
+	height: 18px;
+	margin-top: 1px;
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 1.6;
+	stroke-linejoin: round;
+}
+
+.enderecos__form .enderecos__entrega {
+	margin: 4px 0 16px;
+}

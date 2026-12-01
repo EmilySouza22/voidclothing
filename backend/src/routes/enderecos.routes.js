@@ -18,6 +18,7 @@ const limiteEscrita = rateLimit({
 router.use(autenticar);
 
 router.get('/', enderecos.listar);
+router.get('/previsao', enderecos.previsao);
 router.post('/', limiteEscrita, enderecos.criar);
 router.put('/:id', limiteEscrita, enderecos.atualizar);
 router.delete('/:id', limiteEscrita, enderecos.remover);

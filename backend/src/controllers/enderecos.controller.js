@@ -1,4 +1,5 @@
 const pool = require('../config/db');
+const { previsaoEntrega } = require('../utils/frete');
 
 const UFS = [
 	'AC',
@@ -116,13 +117,31 @@ async function listar(req, res) {
 			`SELECT ${CAMPOS} FROM enderecos WHERE usuario_id = ? ORDER BY principal DESC, id DESC`,
 			[req.usuario.id],
 		);
-		return res.json(linhas.map(formatar));
+		// Cada endereço já vem com a previsão de entrega para o estado dele
+		return res.json(
+			linhas.map((linha) => ({
+				...formatar(linha),
+				entrega: previsaoEntrega(linha.estado),
+			})),
+		);
 	} catch (erro) {
 		console.error('Erro ao listar endereços:', erro);
 		return res
 			.status(500)
 			.json({ erro: 'Não foi possível carregar os endereços.' });
 	}
+}
+
+// GET /api/enderecos/previsao?estado=SP
+// Usado no formulário: mostra a previsão antes mesmo de salvar o endereço.
+function previsao(req, res) {
+	const estado =
+		typeof req.query.estado === 'string'
+			? req.query.estado.trim().toUpperCase()
+			: '';
+	const resultado = UFS.includes(estado) ? previsaoEntrega(estado) : null;
+	if (!resultado) return res.status(400).json({ erro: 'Estado inválido.' });
+	return res.json(resultado);
 }
 
 async function criar(req, res) {
@@ -350,4 +369,11 @@ async function tornarPrincipal(req, res) {
 	}
 }
 
-module.exports = { listar, criar, atualizar, remover, tornarPrincipal };
+module.exports = {
+	listar,
+	previsao,
+	criar,
+	atualizar,
+	remover,
+	tornarPrincipal,
+};

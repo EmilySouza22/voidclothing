@@ -28,13 +28,48 @@ const REGIOES = {
 	TO: 'norte',
 };
 
+// Prazo de entrega por região, em dias úteis (contados a partir do dia seguinte)
 const PRAZOS = {
-	sudeste: '1 a 4 dias úteis',
-	sul: '1 a 5 dias úteis',
-	centroOeste: '1 a 5 dias úteis',
-	nordeste: '2 a 5 dias úteis',
-	norte: '3 a 6 dias úteis',
+	sudeste: { min: 1, max: 4 },
+	sul: { min: 1, max: 5 },
+	centroOeste: { min: 1, max: 5 },
+	nordeste: { min: 2, max: 5 },
+	norte: { min: 3, max: 6 },
 };
+
+const textoPrazo = ({ min, max }) => `${min} a ${max} dias úteis`;
+
+// "YYYY-MM-DD" no horário local do servidor
+function dataISO(data) {
+	const m = String(data.getMonth() + 1).padStart(2, '0');
+	const d = String(data.getDate()).padStart(2, '0');
+	return `${data.getFullYear()}-${m}-${d}`;
+}
+
+// Soma dias úteis (pula sábado e domingo; feriados não entram na conta)
+function somarDiasUteis(base, dias) {
+	const data = new Date(base);
+	let faltam = dias;
+	while (faltam > 0) {
+		data.setDate(data.getDate() + 1);
+		const diaSemana = data.getDay();
+		if (diaSemana !== 0 && diaSemana !== 6) faltam -= 1;
+	}
+	return data;
+}
+
+// Previsão de entrega para um estado: prazo em texto e as datas mínima e máxima
+function previsaoEntrega(estado, base = new Date()) {
+	if (typeof estado !== 'string' || !Object.hasOwn(REGIOES, estado))
+		return null;
+
+	const prazo = PRAZOS[REGIOES[estado]];
+	return {
+		prazo: textoPrazo(prazo),
+		de: dataISO(somarDiasUteis(base, prazo.min)),
+		ate: dataISO(somarDiasUteis(base, prazo.max)),
+	};
+}
 
 function calcularFrete(estado, subtotalCentavos, configuracoes) {
 	if (typeof estado !== 'string' || !Object.hasOwn(REGIOES, estado))
@@ -46,10 +81,10 @@ function calcularFrete(estado, subtotalCentavos, configuracoes) {
 
 	return {
 		centavos: gratis ? 0 : configuracoes.fretesCentavos[regiao],
-		prazo: PRAZOS[regiao],
+		prazo: textoPrazo(PRAZOS[regiao]),
 		faltaParaGratisCentavos:
 			gratis || minimo === null ? 0 : minimo - subtotalCentavos,
 	};
 }
 
-module.exports = { calcularFrete };
+module.exports = { calcularFrete, previsaoEntrega };

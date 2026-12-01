@@ -81,6 +81,33 @@ function validar(campos) {
 	return erros;
 }
 
+const DIAS_SEMANA = ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb'];
+
+// "2026-12-02" -> "qua, 02/12" (monta a data no horário local para não "voltar" um dia)
+function formatarData(iso) {
+	const [ano, mes, dia] = iso.split('-').map(Number);
+	const data = new Date(ano, mes - 1, dia);
+	return `${DIAS_SEMANA[data.getDay()]}, ${String(dia).padStart(2, '0')}/${String(mes).padStart(2, '0')}`;
+}
+
+// Previsão de entrega calculada pelo backend a partir do estado do endereço
+function PrevisaoEntrega({ entrega }) {
+	if (!entrega) return null;
+	return (
+		<p className="enderecos__entrega">
+			<svg viewBox="0 0 24 24" aria-hidden="true">
+				<path d="M3 7h11v9H3zM14 10h4l3 3v3h-7" />
+				<circle cx="7" cy="17.5" r="1.5" />
+				<circle cx="17" cy="17.5" r="1.5" />
+			</svg>
+			<span>
+				Previsão de entrega: <strong>{entrega.prazo}</strong>
+				{' · '}chega entre {formatarData(entrega.de)} e {formatarData(entrega.ate)}
+			</span>
+		</p>
+	);
+}
+
 function Campo({ id, rotulo, erro, dica, largo, children }) {
 	return (
 		<div
@@ -111,6 +138,23 @@ export default function Enderecos() {
 	const [enviando, setEnviando] = useState(false);
 	const [aviso, setAviso] = useState('');
 	const [buscandoCep, setBuscandoCep] = useState(false);
+	const [previsaoForm, setPrevisaoForm] = useState(null);
+
+	// Previsão no formulário: atualiza sempre que o estado escolhido muda
+	useEffect(() => {
+		setPrevisaoForm(null);
+		if (editando === null || !UFS.includes(campos.estado)) return undefined;
+
+		const controle = new AbortController();
+		api
+			.get('/enderecos/previsao', {
+				params: { estado: campos.estado },
+				signal: controle.signal,
+			})
+			.then(({ data }) => setPrevisaoForm(data))
+			.catch(() => { });
+		return () => controle.abort();
+	}, [editando, campos.estado]);
 
 	useEffect(() => {
 		const controle = new AbortController();
@@ -315,6 +359,7 @@ export default function Enderecos() {
 							{endereco.bairro} - {endereco.cidade} / {endereco.estado}
 						</p>
 						<p>CEP {formatarCep(endereco.cep)}</p>
+						<PrevisaoEntrega entrega={endereco.entrega} />
 						<div className="enderecos__card-acoes">
 							<button type="button" onClick={() => abrirEdicao(endereco)}>
 								Editar
@@ -453,6 +498,8 @@ export default function Enderecos() {
 								</select>
 							</Campo>
 						</div>
+
+						<PrevisaoEntrega entrega={previsaoForm} />
 
 						<label className="enderecos__check">
 							<input
