@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
+import api from '../api/api';
 import '../styles/vitrine-produtos.css';
 
 const PARCELAS = 6;
@@ -9,122 +10,52 @@ const formatoPreco = new Intl.NumberFormat('pt-BR', {
 	currency: 'BRL',
 });
 
-const TAMANHOS = ['P', 'M', 'G', 'GG'];
+const IMAGEM_PADRAO = '/assets/img/produtos/modelo2-void.png';
+const QTD_POR_BLOCO = 6;
 
+// Os produtos vêm da API (banco de dados). Antes eram fixos aqui no código,
+// com ids que não batiam com o banco: clicar em "Calça Cargo Preta" abria outro produto.
 const BLOCOS = [
 	{
 		id: 'mais-vendidos',
 		titulo: 'Peças mais vendidas',
+		ordem: 'mais-vendidos',
+		selo: 'Mais vendido',
 		verMais: {
 			para: '/catalogo?ordem=mais-vendidos',
-			imagem: '/assets/img/produtos/modelo2-void.png',
+			imagem: IMAGEM_PADRAO,
 		},
-		produtos: [
-			{
-				id: 1,
-				nome: 'Moletom Void Azul',
-				preco: 299.9,
-				selo: 'Mais vendido',
-				tamanhos: TAMANHOS,
-				imagem: '/assets/img/produtos/modelo2-void.png',
-			},
-			{
-				id: 2,
-				nome: 'Camiseta Void Eclipse',
-				preco: 149.9,
-				tamanhos: TAMANHOS,
-				imagem: '/assets/img/produtos/modelo2-void.png',
-			},
-			{
-				id: 3,
-				nome: 'Jaqueta Blue Flame',
-				preco: 459.9,
-				precoAntigo: 549.9,
-				tamanhos: TAMANHOS,
-				imagem: '/assets/img/produtos/modelo2-void.png',
-			},
-			{
-				id: 4,
-				nome: 'Calça Cargo Void Preta',
-				preco: 329.9,
-				tamanhos: TAMANHOS,
-				imagem: '/assets/img/produtos/modelo2-void.png',
-			},
-			{
-				id: 9,
-				nome: 'Moletom Void Preto',
-				preco: 279.9,
-				tamanhos: TAMANHOS,
-				imagem: '/assets/img/produtos/modelo2-void.png',
-			},
-			{
-				id: 10,
-				nome: 'Boné Void Eclipse',
-				preco: 99.9,
-				tamanhos: ['Único'],
-				imagem: '/assets/img/produtos/modelo2-void.png',
-			},
-		],
 	},
 	{
 		id: 'novidades',
 		titulo: 'Novidades',
+		ordem: 'novidades',
+		selo: 'Novo',
 		verMais: {
 			para: '/catalogo?ordem=novidades',
-			imagem: '/assets/img/produtos/modelo2-void.png',
+			imagem: IMAGEM_PADRAO,
 		},
-		produtos: [
-			{
-				id: 5,
-				nome: 'Moletom Inferno Vermelho',
-				preco: 319.9,
-				selo: 'Novo',
-				tamanhos: TAMANHOS,
-				imagem: '/assets/img/produtos/modelo2-void.png',
-			},
-			{
-				id: 6,
-				nome: 'Camiseta Espiritual Off-White',
-				preco: 159.9,
-				selo: 'Novo',
-				tamanhos: TAMANHOS,
-				imagem: '/assets/img/produtos/modelo2-void.png',
-			},
-			{
-				id: 7,
-				nome: 'Hoodie Void Verde',
-				preco: 299.9,
-				selo: 'Novo',
-				tamanhos: TAMANHOS,
-				imagem: '/assets/img/produtos/modelo2-void.png',
-			},
-			{
-				id: 8,
-				nome: 'Camiseta Void Grafite',
-				preco: 139.9,
-				selo: 'Novo',
-				tamanhos: TAMANHOS,
-				imagem: '/assets/img/produtos/modelo2-void.png',
-			},
-			{
-				id: 11,
-				nome: 'Jaqueta Void Cinza',
-				preco: 429.9,
-				selo: 'Novo',
-				tamanhos: TAMANHOS,
-				imagem: '/assets/img/produtos/modelo2-void.png',
-			},
-			{
-				id: 12,
-				nome: 'Calça Void Jogger',
-				preco: 249.9,
-				selo: 'Novo',
-				tamanhos: TAMANHOS,
-				imagem: '/assets/img/produtos/modelo2-void.png',
-			},
-		],
 	},
 ];
+
+// Converte o produto da API para o formato que o card usa
+function paraCard(produto, seloDoBloco, posicao) {
+	const emPromocao =
+		produto.precoPromocional !== null &&
+		produto.precoPromocional < produto.preco;
+	let selo = null;
+	if (produto.esgotado) selo = 'Esgotado';
+	else if (seloDoBloco === 'Novo' || posicao === 0) selo = seloDoBloco;
+
+	return {
+		id: produto.id,
+		nome: produto.nome,
+		preco: produto.precoFinal,
+		precoAntigo: emPromocao ? produto.preco : null,
+		selo,
+		imagem: produto.imagem || IMAGEM_PADRAO,
+	};
+}
 
 function seloDoProduto(p) {
 	if (p.precoAntigo && p.precoAntigo > p.preco) {
@@ -226,13 +157,6 @@ function BlocoVitrine({ id, titulo, produtos, verMais }) {
 												{selo.texto}
 											</span>
 										)}
-										{p.tamanhos && p.tamanhos.length > 0 && (
-											<span className="vitrine__tamanhos" aria-hidden="true">
-												{p.tamanhos.map((t) => (
-													<span key={t}>{t}</span>
-												))}
-											</span>
-										)}
 									</div>
 									<span className="vitrine__nome">{p.nome}</span>
 									<span className="vitrine__precos">
@@ -297,11 +221,61 @@ function BlocoVitrine({ id, titulo, produtos, verMais }) {
 }
 
 export default function VitrineProdutos({ blocos = BLOCOS }) {
+	const [produtos, setProdutos] = useState({});
+	const [erro, setErro] = useState(false);
+	const [tentativa, setTentativa] = useState(0);
+
+	useEffect(() => {
+		const controle = new AbortController();
+		setErro(false);
+
+		Promise.all(
+			blocos.map((bloco) =>
+				api
+					.get('/produtos', {
+						params: { ordem: bloco.ordem, limite: QTD_POR_BLOCO },
+						signal: controle.signal,
+					})
+					.then(({ data }) => [
+						bloco.id,
+						data.produtos.map((p, i) => paraCard(p, bloco.selo, i)),
+					]),
+			),
+		)
+			.then((pares) => setProdutos(Object.fromEntries(pares)))
+			.catch(() => {
+				if (!controle.signal.aborted) setErro(true);
+			});
+
+		return () => controle.abort();
+	}, [blocos, tentativa]);
+
+	if (erro) {
+		return (
+			<div className="vitrine">
+				<p className="vitrine__erro">
+					Não foi possível carregar os produtos.{' '}
+					<button type="button" onClick={() => setTentativa((t) => t + 1)}>
+						Tentar de novo
+					</button>
+				</p>
+			</div>
+		);
+	}
+
 	return (
 		<div className="vitrine">
-			{blocos.map((bloco) => (
-				<BlocoVitrine key={bloco.id} {...bloco} />
-			))}
+			{blocos.map((bloco) =>
+				produtos[bloco.id] && produtos[bloco.id].length > 0 ? (
+					<BlocoVitrine
+						key={bloco.id}
+						id={bloco.id}
+						titulo={bloco.titulo}
+						verMais={bloco.verMais}
+						produtos={produtos[bloco.id]}
+					/>
+				) : null,
+			)}
 		</div>
 	);
 }
