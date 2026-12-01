@@ -22,35 +22,35 @@ SET @eclipse = (SELECT id FROM colecoes WHERE nome = 'Eclipse');
 SET @blue_flame = (SELECT id FROM colecoes WHERE nome = 'Blue Flame');
 
 INSERT INTO produtos (nome, descricao, preco, preco_promocional, imagem_url, categoria_id, colecao_id, genero, criado_em)
-VALUES ('Moletom Void Azul', 'Moletom da coleção Void.', 299.90, NULL, '/assets/img/produtos/modelo2-void.png', @moletons, @void, 'unissex', NOW() - INTERVAL 90 DAY);
+VALUES ('Moletom Void Azul', 'Moletom da coleção Void.', 299.90, NULL, 'https://res.cloudinary.com/irshq129/image/upload/v1796141959/voidclothing/produtos/x6rvx7cpoo9lb7emgakw.png', @moletons, @void, 'unissex', NOW() - INTERVAL 90 DAY);
 SET @p1 = LAST_INSERT_ID();
 
 INSERT INTO produtos (nome, descricao, preco, preco_promocional, imagem_url, categoria_id, colecao_id, genero, criado_em)
-VALUES ('Camiseta Void Eclipse', 'Camiseta da coleção Eclipse.', 149.90, 119.90, '/assets/img/produtos/modelo2-void.png', @camisetas, @eclipse, 'unissex', NOW() - INTERVAL 10 DAY);
+VALUES ('Camiseta Void Eclipse', 'Camiseta da coleção Eclipse.', 149.90, 119.90, 'https://res.cloudinary.com/irshq129/image/upload/v1796143365/voidclothing/produtos/kx3vt9mn7zjkuwehsdqg.png', @camisetas, @eclipse, 'unissex', NOW() - INTERVAL 10 DAY);
 SET @p2 = LAST_INSERT_ID();
 
 INSERT INTO produtos (nome, descricao, preco, preco_promocional, imagem_url, categoria_id, colecao_id, genero, criado_em)
-VALUES ('Jaqueta Blue Flame', 'Jaqueta da coleção Blue Flame.', 459.90, NULL, '/assets/img/produtos/modelo2-void.png', @jaquetas, @blue_flame, 'masculino', NOW() - INTERVAL 5 DAY);
+VALUES ('Jaqueta Blue Flame', 'Jaqueta da coleção Blue Flame.', 459.90, NULL, 'https://res.cloudinary.com/irshq129/image/upload/v1796143562/voidclothing/produtos/dtwyaom7xgbnevnvezxn.png', @jaquetas, @blue_flame, 'masculino', NOW() - INTERVAL 5 DAY);
 SET @p3 = LAST_INSERT_ID();
 
 INSERT INTO produtos (nome, descricao, preco, preco_promocional, imagem_url, categoria_id, colecao_id, genero, criado_em)
-VALUES ('Calça Cargo Void Preta', 'Calça cargo da coleção Void.', 329.90, NULL, '/assets/img/produtos/modelo2-void.png', @calcas, @void, 'masculino', NOW() - INTERVAL 60 DAY);
+VALUES ('Calça Cargo Void Preta', 'Calça cargo da coleção Void.', 329.90, NULL, 'https://res.cloudinary.com/irshq129/image/upload/v1796143640/voidclothing/produtos/lyv4ei2kag9yqnnuukgu.png', @calcas, @void, 'masculino', NOW() - INTERVAL 60 DAY);
 SET @p4 = LAST_INSERT_ID();
 
 INSERT INTO produtos (nome, descricao, preco, preco_promocional, imagem_url, categoria_id, colecao_id, genero, criado_em)
-VALUES ('Moletom Inferno Vermelho', 'Moletom da coleção Eclipse.', 319.90, NULL, '/assets/img/produtos/modelo2-void.png', @moletons, @eclipse, 'unissex', NOW() - INTERVAL 3 DAY);
+VALUES ('Moletom Inferno Vermelho', 'Moletom da coleção Eclipse.', 319.90, NULL, 'https://res.cloudinary.com/irshq129/image/upload/v1796141985/voidclothing/produtos/bowdwgmrvlfmeko3mqaw.png', @moletons, @eclipse, 'unissex', NOW() - INTERVAL 3 DAY);
 SET @p5 = LAST_INSERT_ID();
 
 INSERT INTO produtos (nome, descricao, preco, preco_promocional, imagem_url, categoria_id, colecao_id, genero, criado_em)
-VALUES ('Camiseta Espiritual Off-White', 'Camiseta da coleção Void.', 159.90, NULL, '/assets/img/produtos/modelo2-void.png', @camisetas, @void, 'feminino', NOW() - INTERVAL 45 DAY);
+VALUES ('Camiseta Espiritual Off-White', 'Camiseta da coleção Void.', 159.90, NULL, 'https://res.cloudinary.com/irshq129/image/upload/v1796142349/voidclothing/produtos/uej1zeduqfbptopexumv.png', @camisetas, @void, 'feminino', NOW() - INTERVAL 45 DAY);
 SET @p6 = LAST_INSERT_ID();
 
 INSERT INTO produtos (nome, descricao, preco, preco_promocional, imagem_url, categoria_id, colecao_id, genero, criado_em)
-VALUES ('Hoodie Void Verde', 'Hoodie da coleção Blue Flame.', 299.90, 249.90, '/assets/img/produtos/modelo2-void.png', @moletons, @blue_flame, 'unissex', NOW() - INTERVAL 2 DAY);
+VALUES ('Hoodie Void Verde', 'Hoodie da coleção Blue Flame.', 299.90, 249.90, 'https://res.cloudinary.com/irshq129/image/upload/v1796143487/voidclothing/produtos/qehxzagzpg1mtx4ojxyo.png', @moletons, @blue_flame, 'unissex', NOW() - INTERVAL 2 DAY);
 SET @p7 = LAST_INSERT_ID();
 
 INSERT INTO produtos (nome, descricao, preco, preco_promocional, imagem_url, categoria_id, colecao_id, genero, criado_em)
-VALUES ('Camiseta Void Grafite', 'Camiseta da coleção Eclipse.', 139.90, NULL, '/assets/img/produtos/modelo2-void.png', @camisetas, @eclipse, 'feminino', NOW() - INTERVAL 1 DAY);
+VALUES ('Camiseta Void Grafite', 'Camiseta da coleção Eclipse.', 139.90, NULL, 'https://res.cloudinary.com/irshq129/image/upload/v1796143270/voidclothing/produtos/dsg9mnkau0zr38p6fpab.png', @camisetas, @eclipse, 'feminino', NOW() - INTERVAL 1 DAY);
 SET @p8 = LAST_INSERT_ID();
 
 INSERT INTO produto_variacoes (produto_id, tamanho, cor, cor_hex, estoque) VALUES

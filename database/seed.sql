@@ -161,7 +161,7 @@ VALUES (
         'Camiseta oversized em algodão 100%, gola reforçada e estampa minimalista nas costas.',
         149.90,
         NULL,
-        '/assets/img/produtos/camiseta-oversized-preta.jpg',
+        'https://res.cloudinary.com/irshq129/image/upload/v1796143162/voidclothing/produtos/ysc4vnc3enymal4rijjj.png',
         1,
         1,
         TRUE
@@ -171,7 +171,7 @@ VALUES (
         'Camiseta boxy de corte reto com logo Void bordado no peito.',
         129.90,
         NULL,
-        '/assets/img/produtos/camiseta-boxy-branca.jpg',
+        'https://res.cloudinary.com/irshq129/image/upload/v1796142972/voidclothing/produtos/p9vg0ggmdfy93qvbtuwv.png',
         1,
         1,
         TRUE
@@ -181,7 +181,7 @@ VALUES (
         'Hoodie pesado em moletom flanelado, capuz duplo e bolso canguru.',
         279.90,
         249.90,
-        '/assets/img/produtos/hoodie-preto.jpg',
+        'https://res.cloudinary.com/irshq129/image/upload/v1796143077/voidclothing/produtos/zadzx8hcnc6leqaotzps.png',
         2,
         1,
         TRUE
@@ -191,7 +191,7 @@ VALUES (
         'Crewneck cinza mescla com modelagem ampla e punhos canelados.',
         239.90,
         NULL,
-        '/assets/img/produtos/crewneck-cinza.jpg',
+        'https://res.cloudinary.com/irshq129/image/upload/v1796142637/voidclothing/produtos/uqxjhyyhto9hpq43lxvm.jpg',
         2,
         2,
         TRUE
@@ -201,7 +201,7 @@ VALUES (
         'Calça cargo em sarja com bolsos laterais e barra ajustável.',
         259.90,
         NULL,
-        '/assets/img/produtos/cargo-preta.jpg',
+        'https://res.cloudinary.com/irshq129/image/upload/v1796142108/voidclothing/produtos/ervlwkip8qafnn0fd6g3.png',
         3,
         2,
         TRUE
@@ -211,7 +211,7 @@ VALUES (
         'Jogger em moletom leve com cós elástico e cordão.',
         199.90,
         179.90,
-        '/assets/img/produtos/jogger-cinza.jpg',
+        'https://res.cloudinary.com/irshq129/image/upload/v1796141926/voidclothing/produtos/cm1hgw5rbcy1g96hpes7.png',
         3,
         2,
         TRUE
@@ -221,7 +221,7 @@ VALUES (
         'Boné aba curva com ajuste traseiro e logo bordado.',
         99.90,
         NULL,
-        '/assets/img/produtos/bone-preto.jpg',
+        'https://res.cloudinary.com/irshq129/image/upload/v1796142706/voidclothing/produtos/avme3pxwdctfvkbafiby.png',
         4,
         3,
         TRUE
@@ -231,7 +231,7 @@ VALUES (
         'Gorro em tricô canelado com etiqueta Void.',
         79.90,
         NULL,
-        '/assets/img/produtos/beanie-cinza.jpg',
+        'https://res.cloudinary.com/irshq129/image/upload/v1796142904/voidclothing/produtos/pwhxik9j1edtawwosiib.png',
         4,
         3,
         TRUE
@@ -241,7 +241,7 @@ VALUES (
         'Ecobag em lona resistente com estampa em serigrafia.',
         59.90,
         NULL,
-        '/assets/img/produtos/ecobag-preta.jpg',
+        'https://res.cloudinary.com/irshq129/image/upload/v1796142230/voidclothing/produtos/vmkrfyd1zgkryfiaqrjx.jpg',
         5,
         3,
         TRUE
