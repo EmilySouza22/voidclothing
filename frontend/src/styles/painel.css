@@ -19,7 +19,7 @@
 	padding: 24px max(20px, calc((100% - var(--p-largura)) / 2));
 	background: var(--p-bg);
 	color: var(--p-texto);
-	font-family: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+	font-family: var(--fonte);
 	font-size: 16px;
 	line-height: 1.4;
 	box-sizing: border-box;

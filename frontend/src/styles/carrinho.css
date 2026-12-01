@@ -8,7 +8,7 @@
 	max-width: 1400px;
 	margin: 0 auto;
 	padding: clamp(32px, 5vw, 64px) clamp(16px, 3vw, 40px) clamp(56px, 7vw, 96px);
-	font-family: 'Space Mono', ui-monospace, 'Courier New', monospace;
+	font-family: var(--fonte);
 }
 
 .carrinho svg {
@@ -40,7 +40,7 @@
 
 .carrinho__topo h1 {
 	margin: 0;
-	font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+	font-family: var(--fonte-titulo);
 	font-size: clamp(30px, 3.6vw, 46px);
 	font-weight: 500;
 	line-height: 1;
@@ -261,7 +261,7 @@
 
 .carrinho__resumo h2 {
 	margin: 0;
-	font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+	font-family: var(--fonte-titulo);
 	font-size: 24px;
 	font-weight: 500;
 	text-transform: uppercase;
@@ -304,7 +304,7 @@
 }
 
 .carrinho__resumo .carrinho__total dd {
-	font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+	font-family: var(--fonte-titulo);
 	font-size: 28px;
 	line-height: 1;
 }

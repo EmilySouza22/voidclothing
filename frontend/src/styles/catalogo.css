@@ -7,7 +7,7 @@
 	margin: 0 auto;
 	padding: clamp(28px, 4vw, 48px) clamp(16px, 3vw, 40px) clamp(56px, 7vw, 96px);
 	color: var(--preto);
-	font-family: 'Space Mono', ui-monospace, 'Courier New', monospace;
+	font-family: var(--fonte);
 }
 
 .catalogo svg {
@@ -49,7 +49,7 @@
 
 .catalogo__titulo {
 	margin: 0;
-	font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+	font-family: var(--fonte-titulo);
 	font-size: clamp(28px, 3.4vw, 44px);
 	font-weight: 500;
 	line-height: 1;

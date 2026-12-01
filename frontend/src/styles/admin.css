@@ -1,7 +1,7 @@
 .admin {
 	--admin-menu: 248px;
 	--admin-topo: 76px;
-	--admin-fonte: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+	--admin-fonte: var(--fonte);
 	--admin-borda: #e8e8e8;
 	--admin-suave: #f3f3f3;
 	--admin-texto-suave: #6b6b6b;

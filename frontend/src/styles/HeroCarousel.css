@@ -48,7 +48,7 @@
 	max-width: calc(100% - 32px);
 	text-align: center;
 	color: #fff;
-	font-family: 'Inter', system-ui, sans-serif;
+	font-family: var(--fonte);
 	text-transform: uppercase;
 	text-shadow: 0 1px 12px rgba(0, 0, 0, 0.35);
 	opacity: 0;
@@ -67,7 +67,7 @@
 }
 .hero__titulo {
 	margin: 0;
-	font-family: 'Archivo', 'Inter', system-ui, sans-serif;
+	font-family: var(--fonte-titulo);
 	font-size: clamp(20px, 2.4vw, 30px);
 	font-weight: 700;
 	letter-spacing: 0.06em;

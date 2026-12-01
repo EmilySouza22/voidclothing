@@ -8,7 +8,7 @@
 	display: grid;
 	grid-template-columns: 1fr 1fr;
 	min-height: calc(100vh - 72px);
-	font-family: 'Inter', Arial, sans-serif;
+	font-family: var(--fonte);
 	color: var(--void-black);
 }
 
@@ -32,7 +32,7 @@
 
 .login__hero-text h2 {
 	margin: 0;
-	font-family: 'Archivo', Arial, sans-serif;
+	font-family: var(--fonte-titulo);
 	font-stretch: 125%;
 	font-weight: 800;
 	font-size: clamp(2rem, 3.2vw, 3rem);
@@ -80,7 +80,7 @@
 .login__form h1 {
 	margin: 0;
 	text-align: center;
-	font-family: 'Archivo', Arial, sans-serif;
+	font-family: var(--fonte-titulo);
 	font-stretch: 125%;
 	font-weight: 900;
 	font-size: 2.1rem;
@@ -190,7 +190,7 @@
 	box-sizing: border-box;
 	padding: 0.95rem 1rem;
 	border-radius: 6px;
-	font-family: 'Inter', Arial, sans-serif;
+	font-family: var(--fonte);
 	font-size: 0.75rem;
 	font-weight: 700;
 	letter-spacing: 0.14em;

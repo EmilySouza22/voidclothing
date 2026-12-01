@@ -44,7 +44,7 @@
 
 .banner-pagina__titulo {
 	margin: 0;
-	font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+	font-family: var(--fonte-titulo);
 	font-size: clamp(38px, 5vw, 68px);
 	font-weight: 500;
 	line-height: 1;

@@ -8,7 +8,7 @@
 	max-width: 1100px;
 	margin: 0 auto;
 	padding: clamp(40px, 6vw, 88px) clamp(16px, 3vw, 40px) clamp(56px, 7vw, 96px);
-	font-family: 'Space Mono', ui-monospace, 'Courier New', monospace;
+	font-family: var(--fonte);
 }
 
 .documento--estreito {
@@ -37,7 +37,7 @@
 
 .documento__titulo {
 	margin: 0;
-	font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+	font-family: var(--fonte-titulo);
 	font-size: clamp(32px, 4vw, 52px);
 	font-weight: 500;
 	line-height: 1.05;
@@ -133,14 +133,14 @@
 	align-items: baseline;
 	gap: 14px;
 	margin: 0 0 16px;
-	font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+	font-family: var(--fonte-titulo);
 	font-size: clamp(22px, 2.2vw, 28px);
 	font-weight: 500;
 }
 
 .documento__numero {
 	color: var(--cinza-400);
-	font-family: 'Space Mono', ui-monospace, 'Courier New', monospace;
+	font-family: var(--fonte);
 	font-size: 11px;
 	letter-spacing: 0.1em;
 }
@@ -262,7 +262,7 @@
 }
 
 .trocas__prazo strong {
-	font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+	font-family: var(--fonte-titulo);
 	font-size: 40px;
 	font-weight: 500;
 	line-height: 1;
@@ -284,7 +284,7 @@
 
 .trocas__titulo {
 	margin: 0 0 20px;
-	font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+	font-family: var(--fonte-titulo);
 	font-size: clamp(24px, 2.4vw, 30px);
 	font-weight: 500;
 	text-transform: uppercase;

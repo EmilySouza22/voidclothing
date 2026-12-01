@@ -30,7 +30,7 @@
 
 .vitrine__titulo {
 	margin: 0;
-	font-family: 'Archivo', 'Inter', system-ui, sans-serif;
+	font-family: var(--fonte-titulo);
 	font-size: clamp(20px, 2.2vw, 28px);
 	font-weight: 700;
 	letter-spacing: 0.04em;
@@ -77,7 +77,7 @@
 	flex-direction: column;
 	gap: 6px;
 	color: inherit;
-	font-family: 'Inter', system-ui, sans-serif;
+	font-family: var(--fonte);
 	text-decoration: none;
 }
 
