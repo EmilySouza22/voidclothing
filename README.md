@@ -40,6 +40,7 @@ A proposta é centralizar os principais processos da loja em um único ambiente,
 - Backend: Node.js e Express
 - Banco de dados: MySQL
 - Autenticação: JWT
+- Imagens dos produtos: Cloudinary
 
 ## Design
 
@@ -124,7 +125,17 @@ No Windows, use `copy .env.example .env`. Abra o `.env` e preencha `DB_USER`, `D
 node -e "console.log(require('crypto').randomBytes(48).toString('hex'))"
 ```
 
- A API roda em `http://localhost:3000`.
+**Fotos dos produtos (Cloudinary):** as fotos ficam hospedadas no Cloudinary e já aparecem no site sem configurar nada. As chaves só são necessárias para **enviar ou trocar** fotos pelo painel admin. Nesse caso, preencha no `.env` (os valores ficam em *Settings → API Keys*, no site do Cloudinary):
+
+```env
+CLOUDINARY_CLOUD_NAME=
+CLOUDINARY_API_KEY=
+CLOUDINARY_API_SECRET=
+```
+
+Nunca coloque essas chaves no GitHub: o `.env` já está no `.gitignore`.
+
+A API roda em `http://localhost:3000`.
 
 **Frontend** (terminal 2):
 
