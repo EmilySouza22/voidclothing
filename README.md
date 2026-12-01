@@ -96,7 +96,7 @@ Alternativa: abra cada arquivo no MySQL Workbench e execute tudo, na mesma ordem
 
 ### Usuários de teste
 
-Senha de todos: `Senha@123` (só para testes: essa senha é recusada no cadastro de contas novas).
+A senha dos usuários de teste é informada pela equipe na apresentação.
 
 | Perfil      | E-mail                       |
 | ----------- | ---------------------------- |
@@ -153,7 +153,7 @@ Para testar a conexão: `http://localhost:5173/exemplo`.
 
 As regras de negócio e as permissões são verificadas no **backend**; o frontend só melhora a experiência.
 
-- **Senhas:** guardadas com bcrypt e nunca devolvidas pela API. Mínimo de 8 caracteres, com letra e número, e senhas fáceis de adivinhar (como `Senha@123` ou `qwerty2024`) são recusadas.
+- **Senhas:** guardadas com bcrypt e nunca devolvidas pela API. Mínimo de 8 caracteres, com letra e número, e senhas fáceis de adivinhar (como `qwerty2024`) são recusadas.
 - **Login:** a mesma mensagem e o mesmo tempo de resposta para e-mail inexistente e senha errada, para não revelar quem tem conta. Limite de 10 tentativas erradas a cada 15 minutos por IP; cadastro limitado a 5 por hora.
 - **Sessão (JWT):** algoritmo fixo e segredo obrigatório (o servidor não inicia com o segredo de exemplo). O perfil é lido do banco a cada requisição; trocar a senha encerra as sessões antigas e contas desativadas perdem o acesso na hora.
 - **Injeção de SQL:** todas as consultas usam parâmetros (`?`). Os poucos valores escritos direto no SQL vêm de listas fixas no código.

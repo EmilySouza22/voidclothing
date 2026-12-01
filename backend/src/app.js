@@ -1,9 +1,22 @@
 const express = require('express');
 const cors = require('cors');
+const helmet = require('helmet');
+const rateLimit = require('express-rate-limit');
 const routes = require('./routes');
 
 const app = express();
 app.set('trust proxy', 1);
+app.disable('x-powered-by');
+
+app.use(helmet({ crossOriginResourcePolicy: { policy: 'cross-origin' } }));
+
+const limiteGeral = rateLimit({
+	windowMs: 60 * 1000,
+	limit: 300,
+	standardHeaders: true,
+	legacyHeaders: false,
+	message: { erro: 'Muitas requisições. Aguarde um instante e tente de novo.' },
+});
 
 const origensPermitidas = (process.env.FRONTEND_URL || '')
 	.split(',')
@@ -23,7 +36,7 @@ app.use(
 
 app.use(express.json({ limit: '20kb' }));
 
-app.use('/api', routes);
+app.use('/api', limiteGeral, routes);
 
 app.use('/api', (req, res) => {
 	res.status(404).json({ erro: 'Rota não encontrada' });
