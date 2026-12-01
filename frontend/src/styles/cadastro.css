@@ -21,7 +21,7 @@
   background-color: #1b1b1b;
   background-image:
     linear-gradient(to top, rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0) 55%),
-    url("/assets/img/logo/modelo2-void.png");
+    url("/assets/img/produtos/modelo-void.png");
   background-size: cover;
   background-position: center 20%;
 }
@@ -268,6 +268,14 @@
 .cadastro__social {
   display: flex;
   gap: 1rem;
+}
+
+/* Tamanho dos ícones (Google / Apple) dentro dos botões sociais */
+.cadastro__social .cadastro__btn svg,
+.cadastro__social .cadastro__btn img {
+  width: 18px;
+  height: 18px;
+  flex: none;
 }
 
 /* ---------- Rodapé do formulário ---------- */
