@@ -14,6 +14,7 @@ const fornecedores = require('../controllers/adminFornecedores.controller');
 const equipe = require('../controllers/adminEquipe.controller');
 const financeiro = require('../controllers/adminFinanceiro.controller');
 const configuracoes = require('../controllers/adminConfiguracoes.controller');
+const trocas = require('../controllers/adminTrocas.controller');
 
 const router = express.Router();
 
@@ -53,6 +54,14 @@ function podeEnviarImagens(req, res, next) {
 router.use(autenticar);
 
 router.get('/painel', exigirPermissao('dashboard.ver'), painel);
+
+router.get('/trocas', exigirPermissao('trocas.ver'), trocas.listar);
+router.patch(
+	'/trocas/:id/status',
+	exigirPermissao('trocas.responder'),
+	limiteEscrita,
+	trocas.alterarStatus,
+);
 
 router.get('/pedidos', exigirPermissao('pedidos.ver'), pedidos.listar);
 router.get('/pedidos/:id', exigirPermissao('pedidos.ver'), pedidos.detalhe);

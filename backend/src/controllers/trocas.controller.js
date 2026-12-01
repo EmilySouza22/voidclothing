@@ -87,7 +87,7 @@ async function listar(req, res) {
     try {
         const [linhas] = await pool.query(
             `SELECT st.id, st.pedido_id, st.quantidade, st.motivo, st.tipo, st.status,
-              st.criado_em, pr.nome, v.tamanho, v.cor
+              st.resposta, st.criado_em, pr.nome, v.tamanho, v.cor
          FROM solicitacoes_troca st
          JOIN pedido_itens pi ON pi.id = st.pedido_item_id
          JOIN produto_variacoes v ON v.id = pi.variacao_id

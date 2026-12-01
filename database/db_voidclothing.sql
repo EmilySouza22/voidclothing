@@ -279,12 +279,16 @@ CREATE TABLE solicitacoes_troca (
     preferencia VARCHAR(80) NULL,
     descricao VARCHAR(500) NULL,
     status ENUM('em_analise', 'aprovada', 'recusada', 'concluida') NOT NULL DEFAULT 'em_analise',
+    resposta VARCHAR(500) NULL,
+    respondido_por INT UNSIGNED NULL,
     criado_em DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    atualizado_em DATETIME NULL,
     PRIMARY KEY (id),
     INDEX idx_trocas_cliente (cliente_id),
     INDEX idx_trocas_status (status),
     CONSTRAINT chk_trocas_qtd CHECK (quantidade > 0),
     CONSTRAINT fk_trocas_cliente FOREIGN KEY (cliente_id) REFERENCES usuarios (id),
     CONSTRAINT fk_trocas_pedido FOREIGN KEY (pedido_id) REFERENCES pedidos (id),
-    CONSTRAINT fk_trocas_item FOREIGN KEY (pedido_item_id) REFERENCES pedido_itens (id)
+    CONSTRAINT fk_trocas_item FOREIGN KEY (pedido_item_id) REFERENCES pedido_itens (id),
+    CONSTRAINT fk_trocas_respondido_por FOREIGN KEY (respondido_por) REFERENCES usuarios (id)
 );
