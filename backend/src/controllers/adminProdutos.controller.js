@@ -2,8 +2,7 @@ const pool = require('../config/db');
 const { temPermissao } = require('../utils/permissoes');
 const { registrarAuditoria } = require('../utils/auditoria');
 const { corpoValido } = require('../utils/validacao');
-const { urlImagemValida } = require('../utils/cloudinary');
-
+const { urlImagemValida, apagarImagem } = require('../utils/cloudinary');
 const POR_PAGINA = 10;
 const PAGINA_MAXIMA = 1000;
 const MAX_VARIACOES = 30;
@@ -518,10 +517,10 @@ async function atualizar(req, res) {
 		const variacoes = querVariacoes
 			? lerVariacoes(corpo.variacoes, false)
 			: null;
-
+		let imagemAntiga = null;
 		await emTransacao(async (conexao) => {
 			const [[atual]] = await conexao.query(
-				'SELECT id, preco, preco_promocional, ativo FROM produtos WHERE id = ? FOR UPDATE',
+				'SELECT id, preco, preco_promocional, ativo, imagem_url FROM produtos WHERE id = ? FOR UPDATE',
 				[id],
 			);
 			if (!atual) throw new Invalido('Produto não encontrado.', 404);
@@ -544,6 +543,9 @@ async function atualizar(req, res) {
 						id,
 					],
 				);
+				if (atual.imagem_url && atual.imagem_url !== dados.imagem) {
+					imagemAntiga = atual.imagem_url;
+				}
 				partes.push('dados');
 			}
 
@@ -648,6 +650,7 @@ async function atualizar(req, res) {
 			}
 		});
 
+		if (imagemAntiga) apagarImagem(imagemAntiga);
 		return res.json({ id });
 	} catch (erro) {
 		return responderErro(res, erro, 'Não foi possível salvar o produto.');
@@ -712,12 +715,14 @@ async function excluir(req, res) {
 	if (!id) return res.status(404).json({ erro: 'Produto não encontrado.' });
 
 	try {
+		let imagem = null;
 		await emTransacao(async (conexao) => {
 			const [[produto]] = await conexao.query(
-				'SELECT id, nome FROM produtos WHERE id = ? FOR UPDATE',
+				'SELECT id, nome, imagem_url FROM produtos WHERE id = ? FOR UPDATE',
 				[id],
 			);
 			if (!produto) throw new Invalido('Produto não encontrado.', 404);
+			imagem = produto.imagem_url;
 
 			const [[{ vendidas }]] = await conexao.query(
 				`SELECT COUNT(*) AS vendidas
@@ -748,6 +753,7 @@ async function excluir(req, res) {
 			});
 		});
 
+		if (imagem) apagarImagem(imagem);
 		return res.status(204).end();
 	} catch (erro) {
 		return responderErro(res, erro, 'Não foi possível excluir o produto.');

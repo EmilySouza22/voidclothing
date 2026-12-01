@@ -28,6 +28,7 @@ function enviarImagem(buffer, pasta) {
 				unique_filename: true,
 				use_filename: false,
 				overwrite: false,
+				transformation: [{ width: 1600, height: 1600, crop: 'limit' }],
 			},
 			(erro, resultado) => (erro ? reject(erro) : resolve(resultado)),
 		);
@@ -46,4 +47,28 @@ function urlImagemValida(url) {
 	);
 }
 
-module.exports = { configurado, enviarImagem, urlImagemValida };
+function publicIdDaUrl(url) {
+	if (typeof url !== 'string' || !process.env.CLOUDINARY_CLOUD_NAME)
+		return null;
+	const prefixo = `https://res.cloudinary.com/${process.env.CLOUDINARY_CLOUD_NAME}/image/upload/`;
+	if (!url.startsWith(prefixo)) return null;
+	const caminho = url.slice(prefixo.length).replace(/^v\d+\//, '');
+	const id = caminho.replace(/\.[a-z0-9]+$/i, '');
+	return id.startsWith('voidclothing/') && !id.includes('..') ? id : null;
+}
+
+async function apagarImagem(url) {
+	if (!configurado()) return;
+	const id = publicIdDaUrl(url);
+	if (!id) return;
+	try {
+		await cloudinary.uploader.destroy(id, {
+			resource_type: 'image',
+			invalidate: true,
+		});
+	} catch (erro) {
+		console.error('Erro ao apagar imagem do Cloudinary:', erro.message);
+	}
+}
+
+module.exports = { configurado, enviarImagem, urlImagemValida, apagarImagem };
