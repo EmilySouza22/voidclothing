@@ -1,4 +1,8 @@
-# Void Clothing
+<h1 align="center">
+  <img src="frontend/public/assets/img/logo/Metallic-Void.png" alt="Void Clothing" width="320">
+</h1>
+
+<p align="center"><b>Void Clothing</b> · E-commerce de streetwear</p>
 
 ![React](https://img.shields.io/badge/React-DBDBDB?style=for-the-badge&logo=react&logoColor=000000)
 ![Vite](https://img.shields.io/badge/Vite-B8B8B8?style=for-the-badge&logo=vite&logoColor=000000)
