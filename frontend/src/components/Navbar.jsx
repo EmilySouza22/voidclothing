@@ -88,13 +88,13 @@ export default function Navbar() {
 				<div className="navbar__esquerda">
 					<button
 						type="button"
-						className="navbar__icone"
+						className="navbar__icone navbar__alternar"
 						aria-label="Abrir menu"
 						aria-expanded={gavetaAberta}
 						onClick={abrirGaveta}
 					>
 						<svg viewBox="0 0 24 24">
-							<path d="M3 9h18M3 15h18" />
+							<path d="M3 7h18M3 12h18M3 17h18" />{' '}
 						</svg>
 					</button>
 
@@ -227,7 +227,12 @@ export default function Navbar() {
 								<Link to="/meus-pedidos">Pedidos</Link>
 								<Link to="/minha-conta">Perfil</Link>
 								<Link to="/trocas">Faça sua troca</Link>
-								{ehEquipe && <Link to="/admin">Painel</Link>}
+								{ehEquipe && (
+									<Link to="/admin" className="gaveta__admin">
+										Painel
+										<span>Admin</span>
+									</Link>
+								)}
 								{estaLogado ? (
 									<button type="button" onClick={sair}>
 										Sair

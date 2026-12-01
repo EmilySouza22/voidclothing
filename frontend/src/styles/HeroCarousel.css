@@ -1,111 +1,177 @@
 .hero {
-  position: relative;
-  height: 100vh;
-  height: 100svh;
-  min-height: 520px;
-  overflow: hidden;
-  background: #0a0a0a;
+	position: relative;
+	height: 100vh;
+	height: 100svh;
+	min-height: 520px;
+	overflow: hidden;
+	background: #0a0a0a;
 }
 
-/* leve escurecida no topo para a navbar transparente ficar legível */
 .hero::before {
-  content: '';
-  position: absolute;
-  inset: 0 0 auto;
-  height: 180px;
-  z-index: 2;
-  pointer-events: none;
-  background: linear-gradient(rgba(0, 0, 0, 0.45), transparent);
+	content: '';
+	position: absolute;
+	inset: 0 0 auto;
+	height: 180px;
+	z-index: 2;
+	pointer-events: none;
+	background: linear-gradient(rgba(0, 0, 0, 0.45), transparent);
 }
 
-/* slides empilhados um em cima do outro; só o ativo aparece */
 .hero__slide {
-  position: absolute;
-  inset: 0;
-  opacity: 0;
-  transition: opacity 1s ease;
+	position: absolute;
+	inset: 0;
+	opacity: 0;
+	transition: opacity 1s ease;
 }
 .hero__slide.ativo {
-  opacity: 1;
-  z-index: 1;
+	opacity: 1;
+	z-index: 1;
 }
 .hero__slide img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transform: scale(1.05);
-  transition: transform 6s ease-out;
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	transform: scale(1.05);
+	transition: transform 6s ease-out;
 }
 .hero__slide.ativo img {
-  transform: scale(1);
+	transform: scale(1);
 }
 
-/* texto "DROP I / COLEÇÃO VOID" */
 .hero__texto {
-  position: absolute;
-  left: 50%;
-  bottom: 80px;
-  transform: translateX(-50%);
-  width: max-content;
-  max-width: calc(100% - 32px);
-  text-align: center;
-  color: #fff;
-  font-family: 'Space Mono', ui-monospace, 'Courier New', monospace;
-  text-transform: uppercase;
-  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.35);
+	position: absolute;
+	left: 50%;
+	bottom: 80px;
+	transform: translateX(-50%);
+	width: max-content;
+	max-width: calc(100% - 32px);
+	text-align: center;
+	color: #fff;
+	font-family: 'Inter', system-ui, sans-serif;
+	text-transform: uppercase;
+	text-shadow: 0 1px 12px rgba(0, 0, 0, 0.35);
+	opacity: 0;
+	transition: opacity 0.3s ease;
+}
+.hero__slide.ativo .hero__texto {
+	opacity: 1;
+	transition: opacity 0.5s ease 0.6s;
 }
 .hero__subtitulo {
-  display: block;
-  font-size: 11px;
-  letter-spacing: 0.2em;
-  margin-bottom: 14px;
+	display: block;
+	font-size: 11px;
+	font-weight: 500;
+	letter-spacing: 0.24em;
+	margin-bottom: 14px;
 }
 .hero__titulo {
-  margin: 0;
-  font-size: clamp(18px, 2.2vw, 26px);
-  font-weight: 700;
-  letter-spacing: 0.04em;
+	margin: 0;
+	font-family: 'Archivo', 'Inter', system-ui, sans-serif;
+	font-size: clamp(20px, 2.4vw, 30px);
+	font-weight: 700;
+	letter-spacing: 0.06em;
 }
 
-/* tracinhos pequenos e discretos */
+.hero__seta {
+	position: absolute;
+	top: 50%;
+	z-index: 3;
+	display: grid;
+	place-items: center;
+	width: 48px;
+	height: 48px;
+	padding: 0;
+	color: #fff;
+	background: rgba(0, 0, 0, 0.2);
+	border: 1px solid rgba(255, 255, 255, 0.4);
+	border-radius: 50%;
+	cursor: pointer;
+	transform: translateY(-50%);
+	transition:
+		background-color 0.3s,
+		color 0.3s,
+		border-color 0.3s;
+}
+.hero__seta--ant {
+	left: clamp(12px, 2.5vw, 40px);
+}
+.hero__seta--prox {
+	right: clamp(12px, 2.5vw, 40px);
+}
+.hero__seta svg {
+	width: 20px;
+	height: 20px;
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 1.5;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+.hero__seta:hover,
+.hero__seta:focus-visible {
+	color: #0a0a0a;
+	background: #fff;
+	border-color: #fff;
+}
+.hero__seta:focus-visible {
+	outline: 2px solid #fff;
+	outline-offset: 3px;
+}
+
 .hero__pontos {
-  position: absolute;
-  left: 50%;
-  bottom: 28px;
-  z-index: 3;
-  display: flex;
-  gap: 6px;
-  transform: translateX(-50%);
+	position: absolute;
+	left: 50%;
+	bottom: 28px;
+	z-index: 3;
+	display: flex;
+	gap: 6px;
+	transform: translateX(-50%);
 }
 .hero__pontos button {
-  position: relative;
-  width: 22px;
-  height: 14px;
-  padding: 0;
-  background: none;
-  border: 0;
-  cursor: pointer;
+	position: relative;
+	width: 22px;
+	height: 14px;
+	padding: 0;
+	background: none;
+	border: 0;
+	cursor: pointer;
 }
 .hero__pontos button::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 50%;
-  height: 2px;
-  background: rgba(255, 255, 255, 0.35);
-  transition: background-color 0.3s;
+	content: '';
+	position: absolute;
+	left: 0;
+	right: 0;
+	top: 50%;
+	height: 2px;
+	background: rgba(255, 255, 255, 0.35);
+	transition: background-color 0.3s;
 }
 .hero__pontos button.ativo::before,
 .hero__pontos button:hover::before {
-  background: #fff;
+	background: #fff;
+}
+
+@media (max-width: 640px) {
+	.hero__seta {
+		width: 36px;
+		height: 36px;
+	}
+	.hero__seta svg {
+		width: 16px;
+		height: 16px;
+	}
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero__slide,
-  .hero__slide img {
-    transition: none;
-    transform: none;
-  }
+	.hero__slide,
+	.hero__slide img,
+	.hero__texto,
+	.hero__slide.ativo .hero__texto {
+		transition: none;
+		transform: none;
+	}
+	.hero__texto {
+		transform: translateX(-50%);
+	}
 }

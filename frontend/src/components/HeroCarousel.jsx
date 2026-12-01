@@ -82,18 +82,41 @@ export default function HeroCarousel({ slides = SLIDES, intervalo = 5000 }) {
 			))}
 
 			{total > 1 && (
-				<div className="hero__pontos">
-					{slides.map((_, i) => (
-						<button
-							key={i}
-							type="button"
-							className={i === atual ? 'ativo' : undefined}
-							aria-label={`Ir para o slide ${i + 1}`}
-							aria-current={i === atual}
-							onClick={() => irPara(i)}
-						/>
-					))}
-				</div>
+				<>
+					<button
+						type="button"
+						className="hero__seta hero__seta--ant"
+						aria-label="Slide anterior"
+						onClick={() => irPara(atual - 1)}
+					>
+						<svg viewBox="0 0 24 24" aria-hidden="true">
+							<path d="M15 5l-7 7 7 7" />
+						</svg>
+					</button>
+					<button
+						type="button"
+						className="hero__seta hero__seta--prox"
+						aria-label="Próximo slide"
+						onClick={() => irPara(atual + 1)}
+					>
+						<svg viewBox="0 0 24 24" aria-hidden="true">
+							<path d="M9 5l7 7-7 7" />
+						</svg>
+					</button>
+
+					<div className="hero__pontos">
+						{slides.map((_, i) => (
+							<button
+								key={i}
+								type="button"
+								className={i === atual ? 'ativo' : undefined}
+								aria-label={`Ir para o slide ${i + 1}`}
+								aria-current={i === atual}
+								onClick={() => irPara(i)}
+							/>
+						))}
+					</div>
+				</>
 			)}
 		</section>
 	);

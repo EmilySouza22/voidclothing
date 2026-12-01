@@ -9,11 +9,16 @@
 	--cinza-100: #ececec;
 	--branco: #ffffff;
 
+	--borda-suave: #e8e8e8;
+	--fundo-suave: #f3f3f3;
+	--texto-suave: #6b6b6b;
+
 	--sucesso: #4ade80;
 	--erro: #f87171;
 	--aviso: #fbbf24;
 
-	--fonte: 'Helvetica Neue', Helvetica, Arial, system-ui, sans-serif;
+	--fonte: 'Inter', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
+	--fonte-titulo: 'Archivo', 'Inter', system-ui, sans-serif;
 
 	--espaco-1: 0.25rem;
 	--espaco-2: 0.5rem;
@@ -25,6 +30,7 @@
 	--espaco-16: 4rem;
 
 	--raio: 4px;
+	--raio-botao: 9px;
 	--raio-grande: 10px;
 	--borda: 1px solid var(--cinza-800);
 	--largura-max: 1200px;
