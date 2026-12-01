@@ -29,7 +29,7 @@
 	padding: 16px 18px;
 }
 
-.af__kpi > span:first-child {
+.af__kpi>span:first-child {
 	color: var(--admin-texto-suave);
 	font-size: 0.78rem;
 }
@@ -46,7 +46,7 @@
 	color: #fff;
 }
 
-.af__kpi--destaque > span:first-child,
+.af__kpi--destaque>span:first-child,
 .af__kpi--destaque .af__variacao {
 	color: rgba(255, 255, 255, 0.7);
 }
@@ -84,9 +84,15 @@
 	stroke-width: 1;
 }
 
+/* stroke: none tira o contorno que a regra ".admin svg" (feita para os ícones) colocava nas letras */
 .af__eixo {
 	fill: var(--admin-texto-suave);
+	stroke: none;
+	font-family: var(--fonte);
 	font-size: 11px;
+	font-weight: 400;
+	font-stretch: normal;
+	letter-spacing: 0;
 }
 
 .af__barra {
@@ -164,6 +170,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+
 	.af,
 	.af__barra {
 		transition: none;
