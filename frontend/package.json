@@ -1,7 +1,7 @@
 {
 	"name": "voidclothing-frontend",
 	"engines": {
-		"node": "20.x"
+		"node": ">=22"
 	},
 	"private": true,
 	"version": "1.0.0",
