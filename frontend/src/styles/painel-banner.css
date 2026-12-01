@@ -1,0 +1,92 @@
+.painel__loja {
+	position: relative;
+	display: flex;
+	align-items: flex-end;
+	min-height: 230px;
+	overflow: hidden;
+	background: #0a0a0a;
+	border-radius: 14px;
+	color: #fff;
+	font-family: inherit;
+	isolation: isolate;
+}
+
+.painel__loja-img {
+	position: absolute;
+	inset: 0;
+	z-index: -2;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	object-position: center 30%;
+	filter: grayscale(1) brightness(0.6);
+}
+
+.painel__loja::after {
+	content: '';
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	background: linear-gradient(
+		to top,
+		rgba(0, 0, 0, 0.92) 0%,
+		rgba(0, 0, 0, 0.5) 45%,
+		rgba(0, 0, 0, 0.1) 100%
+	);
+}
+
+.painel__loja-corpo {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 4px;
+	width: 100%;
+	padding: 22px;
+}
+
+.painel__loja-etiqueta {
+	margin: 0;
+	font-size: 0.68rem;
+	font-weight: 600;
+	letter-spacing: 0.18em;
+	opacity: 0.7;
+	text-transform: uppercase;
+}
+
+.painel__loja-titulo {
+	margin: 0;
+	font-size: 2rem;
+	font-weight: 800;
+	letter-spacing: -0.02em;
+	line-height: 1;
+}
+
+.painel__loja-texto {
+	margin: 4px 0 14px;
+	font-size: 0.84rem;
+	line-height: 1.4;
+	opacity: 0.85;
+}
+
+.painel__loja .painel__loja-btn {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	padding: 9px 16px;
+	background: #fff;
+	border-radius: 9px;
+	color: #111 !important;
+	font-size: 0.82rem;
+	font-weight: 600;
+	text-decoration: none;
+	transition: opacity 0.15s;
+}
+
+.painel__loja .painel__loja-btn:hover {
+	opacity: 0.88;
+}
+
+.painel__loja .painel__loja-btn:focus-visible {
+	outline: 2px solid #fff;
+	outline-offset: 2px;
+}

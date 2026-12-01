@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import axios from 'axios';
 import { useAuth } from '../../context/AuthContext';
 import '../../styles/painel.css';
+import '../../styles/painel-banner.css';
 
 const ICONES = {
 	bag: (
@@ -417,23 +418,23 @@ function Visao({ dados, carregando }) {
 					</div>
 				</section>
 
-				<section className="painel__banner" aria-label="VOID Clothing">
-					<div>
-						<p className="painel__banner-marca">VOID</p>
-						<p className="painel__banner-texto">
-							Mais que roupas, um estilo de vida.
+				<section className="painel__loja" aria-label="Ir para a loja">
+					<img
+						className="painel__loja-img"
+						src="/assets/img/logo/collection-void.png"
+						alt=""
+						loading="lazy"
+					/>
+					<div className="painel__loja-corpo">
+						<p className="painel__loja-etiqueta">Sua loja</p>
+						<h2 className="painel__loja-titulo">VOID</h2>
+						<p className="painel__loja-texto">
+							Veja como os clientes enxergam a loja.
 						</p>
-						<Link to="/" className="painel__banner-btn">
+						<Link to="/" className="painel__loja-btn">
 							Ver loja <Icone nome="seta" tamanho={14} />
 						</Link>
 					</div>
-					<img
-						className="painel__banner-estrela"
-						src="/assets/img/logo/star-white.png"
-						alt=""
-						width="22"
-						height="22"
-					/>
 				</section>
 			</div>
 		</div>

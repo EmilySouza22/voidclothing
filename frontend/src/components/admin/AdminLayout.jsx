@@ -67,12 +67,6 @@ const MENU = [
 		para: '/admin/fornecedores',
 		permissao: 'fornecedores.ver',
 	},
-	{
-		nome: 'Configurações',
-		icone: 'engrenagem',
-		para: '/admin/configuracoes',
-		permissao: 'configuracoes.gerenciar',
-	},
 ];
 
 export const CARGOS = {
@@ -147,6 +141,7 @@ export default function AdminLayout() {
 	const inicial = (nome.trim()[0] || 'V').toUpperCase();
 	const menuExpandido = aberto || !recolhido;
 	const dica = (texto) => (recolhido && !aberto ? texto : undefined);
+	const podeConfigurar = pode('configuracoes.gerenciar');
 
 	return (
 		<div
@@ -172,10 +167,34 @@ export default function AdminLayout() {
 					<img src="/assets/img/logo/logo-void-black.png" alt="Void Clothing" />
 				</Link>
 
-				<Link to="/" className="admin__ver-loja">
-					Ver loja
-					<Icone nome="seta" />
-				</Link>
+				<div className="admin__acoes">
+					<Link
+						to="/"
+						className="admin__ver-loja"
+						aria-label="Ver loja"
+						title="Abrir a loja"
+					>
+						<Icone nome="loja" />
+						<span>Ver loja</span>
+						<Icone nome="externo" />
+					</Link>
+
+					{podeConfigurar && (
+						<>
+							<span className="admin__divisor" aria-hidden="true" />
+							<NavLink
+								to="/admin/configuracoes"
+								className={({ isActive }) =>
+									`admin__config${isActive ? ' ativo' : ''}`
+								}
+								aria-label="Configurações do painel"
+								title="Configurações do painel (somente admin)"
+							>
+								<Icone nome="engrenagem" />
+							</NavLink>
+						</>
+					)}
+				</div>
 			</header>
 
 			<nav id="admin-menu" className="admin__menu" aria-label="Menu do painel">

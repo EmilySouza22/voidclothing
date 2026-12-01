@@ -1,5 +1,6 @@
 .admin {
 	--admin-menu: 248px;
+	--admin-topo: 76px;
 	--admin-fonte: 'Inter', 'Helvetica Neue', Arial, sans-serif;
 	--admin-borda: #e8e8e8;
 	--admin-suave: #f3f3f3;
@@ -7,7 +8,7 @@
 
 	display: grid;
 	grid-template-columns: var(--admin-menu) minmax(0, 1fr);
-	grid-template-rows: 64px minmax(0, 1fr);
+	grid-template-rows: var(--admin-topo) minmax(0, 1fr);
 	min-height: 100vh;
 	background: #f6f6f6;
 	color: #111;
@@ -72,37 +73,96 @@
 .admin__marca img {
 	display: block;
 	width: auto;
-	height: 22px;
+	height: 34px;
+}
+
+.admin__acoes {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	margin-left: auto;
 }
 
 .admin__ver-loja {
 	display: inline-flex;
 	align-items: center;
 	gap: 8px;
-	margin-left: auto;
-	color: var(--admin-texto-suave);
-	font-size: 0.82rem;
-	font-weight: 500;
+	height: 40px;
+	padding: 0 14px;
+	background: #fff;
+	border: 1px solid var(--admin-borda);
+	border-radius: 9px;
+	color: #111;
+	font-size: 0.84rem;
+	font-weight: 600;
 	text-decoration: none;
-	transition: color 0.15s;
+	transition:
+		background-color 0.15s,
+		border-color 0.15s;
 }
 
 .admin__ver-loja:hover {
-	color: #111;
+	background: var(--admin-suave);
+	border-color: #cfcfcf;
 }
 
 .admin__ver-loja svg {
+	flex-shrink: 0;
 	width: 16px;
 	height: 16px;
 }
 
+.admin__ver-loja svg:last-child {
+	color: var(--admin-texto-suave);
+}
+
+.admin__divisor {
+	width: 1px;
+	height: 24px;
+	background: var(--admin-borda);
+}
+
+.admin__config {
+	display: grid;
+	flex-shrink: 0;
+	place-items: center;
+	width: 40px;
+	height: 40px;
+	background: #fff;
+	border: 1px solid var(--admin-borda);
+	border-radius: 9px;
+	color: #111;
+	text-decoration: none;
+	transition:
+		background-color 0.15s,
+		border-color 0.15s,
+		color 0.15s;
+}
+
+.admin__config:hover {
+	background: var(--admin-suave);
+	border-color: #cfcfcf;
+}
+
+.admin__config.ativo,
+.admin__config.ativo:hover {
+	background: #111;
+	border-color: #111;
+	color: #fff;
+}
+
+.admin__config svg {
+	width: 18px;
+	height: 18px;
+}
+
 .admin__menu {
 	position: sticky;
-	top: 64px;
+	top: var(--admin-topo);
 	display: flex;
 	flex-direction: column;
 	gap: 14px;
-	height: calc(100vh - 64px);
+	height: calc(100vh - var(--admin-topo));
 	padding: 16px 14px;
 	overflow-x: hidden;
 	overflow-y: auto;
@@ -332,7 +392,7 @@
 	.admin__menu,
 	.admin--recolhido .admin__menu {
 		position: fixed;
-		top: 64px;
+		top: var(--admin-topo);
 		bottom: 0;
 		left: 0;
 		z-index: 40;
@@ -367,10 +427,27 @@
 
 	.admin__fundo {
 		position: fixed;
-		inset: 64px 0 0;
+		inset: var(--admin-topo) 0 0;
 		z-index: 35;
 		display: block;
 		background: rgba(0, 0, 0, 0.4);
+	}
+}
+
+@media (max-width: 640px) {
+	.admin__ver-loja {
+		justify-content: center;
+		width: 40px;
+		padding: 0;
+	}
+
+	.admin__ver-loja span,
+	.admin__ver-loja svg:last-child {
+		display: none;
+	}
+
+	.admin__divisor {
+		display: none;
 	}
 }
 

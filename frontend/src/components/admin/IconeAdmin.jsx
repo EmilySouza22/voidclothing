@@ -82,6 +82,20 @@ const ICONES = {
 			<path d="M12 5l7 7-7 7" />
 		</>
 	),
+	loja: (
+		<>
+			<path d="M3 9l1.5-5h15L21 9" />
+			<path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0" />
+			<path d="M5 12v8h14v-8" />
+			<path d="M10 20v-4h4v4" />
+		</>
+	),
+	externo: (
+		<>
+			<path d="M7 17L17 7" />
+			<path d="M8 7h9v9" />
+		</>
+	),
 };
 
 export default function IconeAdmin({ nome }) {

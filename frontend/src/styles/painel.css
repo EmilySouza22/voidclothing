@@ -11,7 +11,6 @@
 	--p-raio: 14px;
 	--p-largura: 1280px;
 
-	/* Ocupa a largura toda (some o preto das laterais) e centraliza o conteúdo */
 	display: grid;
 	grid-template-columns: 230px minmax(0, 1fr);
 	gap: 24px;
@@ -362,6 +361,9 @@
 .painel__eixo {
 	fill: var(--p-texto-suave);
 	font-size: 11px;
+	stroke: none;
+	fill: #6b6b6b;
+	font-weight: 500;
 }
 
 .painel__linha-grafico {
