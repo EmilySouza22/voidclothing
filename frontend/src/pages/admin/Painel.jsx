@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import axios from 'axios';
+import api from '../../api/api';
 import { useAuth } from '../../context/AuthContext';
 import '../../styles/painel.css';
 import '../../styles/painel-banner.css';
@@ -443,7 +443,7 @@ function Visao({ dados, carregando }) {
 
 export default function Painel() {
 	const navigate = useNavigate();
-	const { token, logout } = useAuth();
+	const { logout } = useAuth();
 
 	const [dias, setDias] = useState(30);
 	const [dados, setDados] = useState(null);
@@ -458,9 +458,8 @@ export default function Painel() {
 			setCarregando(true);
 			setErro('');
 			try {
-				const { data } = await axios.get('/api/admin/painel', {
+				const { data } = await api.get('/admin/painel', {
 					params: { dias },
-					headers: { Authorization: `Bearer ${token}` },
 				});
 				if (cancelado) return;
 				setDados(data);
@@ -492,7 +491,7 @@ export default function Painel() {
 		return () => {
 			cancelado = true;
 		};
-	}, [token, dias, tentativa, logout, navigate]);
+	}, [dias, tentativa, logout, navigate]);
 
 	let conteudo;
 	if (erro) {

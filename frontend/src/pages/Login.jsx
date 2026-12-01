@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import axios from 'axios';
+import api from '../api/api';
 import { useAuth } from '../context/AuthContext';
 import '../styles/login.css';
 
@@ -60,7 +60,7 @@ export default function Login() {
 
 		setCarregando(true);
 		try {
-			const { data } = await axios.post('/api/auth/login', {
+			const { data } = await api.post('/auth/login', {
 				email: form.email.trim(),
 				senha: form.senha,
 			});
