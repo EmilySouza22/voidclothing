@@ -1,20 +1,24 @@
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import api from '../api/api';
 import '../styles/colecoes-destaque.css';
 
 const LOGO = '/assets/img/logo/Metallic-Void.png';
 
-const COLECOES = [
-	{ id: 1, nome: 'Neon', imagem: '/assets/img/colecoes/neon.png' },
-	{ id: 2, nome: 'Oroboros', imagem: '/assets/img/colecoes/oroboros.png' },
-	{ id: 3, nome: 'Ghost', imagem: '/assets/img/colecoes/ghost.png' },
-	{ id: 4, nome: 'Instinct', imagem: '/assets/img/colecoes/instinct.png' },
-	{ id: 5, nome: 'Elisyum', imagem: '/assets/img/colecoes/elisyum.png' },
-	{ id: 6, nome: 'Green', imagem: '/assets/img/colecoes/green.png' },
-	{ id: 7, nome: 'Chaos', imagem: '/assets/img/colecoes/chaos.png' },
-	{ id: 8, nome: 'Void', imagem: '/assets/img/colecoes/void.png' },
-];
+export default function ColecoesDestaque() {
+	const [colecoes, setColecoes] = useState([]);
 
-export default function ColecoesDestaque({ colecoes = COLECOES }) {
+	useEffect(() => {
+		const controle = new AbortController();
+		api
+			.get('/colecoes', { signal: controle.signal })
+			.then(({ data }) => setColecoes(data.filter((c) => c.destaque && c.capa)))
+			.catch(() => {});
+		return () => controle.abort();
+	}, []);
+
+	if (colecoes.length === 0) return null;
+
 	return (
 		<section className="colecoes" aria-labelledby="colecoes-titulo">
 			<div className="colecoes__topo">
@@ -47,7 +51,7 @@ export default function ColecoesDestaque({ colecoes = COLECOES }) {
 								aria-label={`Ver coleção ${c.nome}`}
 							>
 								<div className="colecoes__moldura">
-									<img src={c.imagem} alt="" loading="lazy" decoding="async" />
+									<img src={c.capa} alt="" loading="lazy" decoding="async" />
 									<span className="colecoes__nome" aria-hidden="true">
 										{c.nome}
 									</span>
