@@ -3,8 +3,6 @@ import Layout from './components/Layout';
 import RotaPrivada from './components/RotaPrivada';
 import AdminLayout from './components/admin/AdminLayout';
 import RequerPermissao from './components/admin/RequerPermissao';
-import AdminEmConstrucao from './components/admin/AdminEmConstrucao';
-
 import Home from './pages/Home';
 import Catalogo from './pages/Catalogo';
 import ProdutoDetalhe from './pages/ProdutoDetalhe';
@@ -15,8 +13,6 @@ import Checkout from './pages/Checkout';
 import MeusPedidos from './pages/MeusPedidos';
 import DetalhePedido from './pages/DetalhePedido';
 import MinhaConta from './pages/MinhaConta';
-import Exemplo from './pages/Exemplo';
-import PaginaEmConstrucao from './components/PaginaEmConstrucao';
 import NotFound from './pages/NotFound';
 import AdminProdutoForm from './pages/admin/ProdutoForm';
 import AdminColecoes from './pages/admin/Colecoes';
@@ -25,7 +21,8 @@ import AdminFornecedores from './pages/admin/Fornecedores';
 import AdminEquipe from './pages/admin/Equipe';
 import AdminFinanceiro from './pages/admin/Financeiro';
 import AdminConfiguracoes from './pages/admin/Configuracoes';
-
+import EsqueciSenha from './pages/EsqueciSenha';
+import RedefinirSenha from './pages/RedefinirSenha';
 import AdminPainel from './pages/admin/Painel';
 import AdminProdutos from './pages/admin/Produtos';
 import AdminEstoque from './pages/admin/Estoque';
@@ -56,8 +53,9 @@ export default function App() {
 				<Route path="/catalogo" element={<Catalogo />} />
 				<Route path="/produto/:id" element={<ProdutoDetalhe />} />
 				<Route path="/login" element={<Login />} />
+				<Route path="/recuperar-senha" element={<EsqueciSenha />} />
+				<Route path="/redefinir-senha" element={<RedefinirSenha />} />
 				<Route path="/cadastro" element={<Cadastro />} />
-				<Route path="/exemplo" element={<Exemplo />} />
 				<Route path="/sobre" element={<Sobre />} />
 				<Route path="/contato" element={<Contato />} />
 				<Route path="/faq" element={<Faq />} />
