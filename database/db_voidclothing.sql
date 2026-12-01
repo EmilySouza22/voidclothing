@@ -268,15 +268,23 @@ CREATE TABLE redefinicoes_senha (
     CONSTRAINT fk_redefinicoes_usuario FOREIGN KEY (usuario_id) REFERENCES usuarios (id) ON DELETE CASCADE
 );
 
-CREATE TABLE redefinicoes_senha (
+CREATE TABLE solicitacoes_troca (
     id INT UNSIGNED NOT NULL AUTO_INCREMENT,
-    usuario_id INT UNSIGNED NOT NULL,
-    token_hash CHAR(64) NOT NULL,
-    expira_em DATETIME NOT NULL,
-    usado_em DATETIME NULL,
+    cliente_id INT UNSIGNED NOT NULL,
+    pedido_id INT UNSIGNED NOT NULL,
+    pedido_item_id INT UNSIGNED NOT NULL,
+    quantidade INT UNSIGNED NOT NULL,
+    motivo ENUM('arrependimento', 'tamanho_cor', 'defeito') NOT NULL,
+    tipo ENUM('troca', 'devolucao') NOT NULL,
+    preferencia VARCHAR(80) NULL,
+    descricao VARCHAR(500) NULL,
+    status ENUM('em_analise', 'aprovada', 'recusada', 'concluida') NOT NULL DEFAULT 'em_analise',
     criado_em DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
     PRIMARY KEY (id),
-    CONSTRAINT uq_redef_token UNIQUE (token_hash),
-    INDEX idx_redef_usuario (usuario_id),
-    CONSTRAINT fk_redef_usuario FOREIGN KEY (usuario_id) REFERENCES usuarios (id) ON DELETE CASCADE
+    INDEX idx_trocas_cliente (cliente_id),
+    INDEX idx_trocas_status (status),
+    CONSTRAINT chk_trocas_qtd CHECK (quantidade > 0),
+    CONSTRAINT fk_trocas_cliente FOREIGN KEY (cliente_id) REFERENCES usuarios (id),
+    CONSTRAINT fk_trocas_pedido FOREIGN KEY (pedido_id) REFERENCES pedidos (id),
+    CONSTRAINT fk_trocas_item FOREIGN KEY (pedido_item_id) REFERENCES pedido_itens (id)
 );

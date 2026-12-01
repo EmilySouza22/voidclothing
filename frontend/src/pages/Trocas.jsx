@@ -1,6 +1,8 @@
 import '../styles/documento.css';
+import '../styles/trocas.css';
 import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
+import FormularioTroca from '../components/FormularioTroca';
 
 const EMAIL = 'sac@voidclothing.com.br';
 
@@ -33,13 +35,12 @@ const PASSOS = [
 		),
 	},
 	{
-		titulo: 'Envie sua solicitação',
+		titulo: 'Preencha o formulário',
 		texto: (
 			<>
-				Escreva para <a href={`mailto:${EMAIL}`}>{EMAIL}</a> ou use o{' '}
-				<Link to="/contato">formulário de contato</Link>, informando nome
-				completo, número do pedido, o item e o motivo. Em caso de defeito,
-				inclua fotos.
+				Logo abaixo, escolha o produto, o motivo e se prefere troca ou
+				devolução. Em caso de defeito, você também pode enviar fotos para{' '}
+				<a href={`mailto:${EMAIL}`}>{EMAIL}</a> com o número da solicitação.
 			</>
 		),
 	},
@@ -112,10 +113,9 @@ export default function Trocas() {
 					</ol>
 				</section>
 
+				<FormularioTroca />
+
 				<div className="trocas__acoes">
-					<Link to="/contato" className="documento__botao">
-						Solicitar troca
-					</Link>
 					<Link to="/meus-pedidos" className="documento__link">
 						Ver meus pedidos
 					</Link>

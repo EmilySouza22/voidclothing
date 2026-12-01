@@ -25,6 +25,7 @@ router.use('/admin', require('./admin.routes'));
 router.use('/contato', require('./contato.routes'));
 router.use('/enderecos', require('./enderecos.routes'));
 router.use('/favoritos', require('./favoritos.routes'));
+router.use('/trocas', require('./trocas.routes'));
 router.use('/colecoes', require('./colecoes.routes'));
 router.use('/configuracoes', require('./configuracoes.routes'));
 
