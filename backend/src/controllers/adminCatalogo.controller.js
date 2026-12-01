@@ -1,7 +1,7 @@
 const pool = require('../config/db');
 const { registrarAuditoria } = require('../utils/auditoria');
 const { corpoValido } = require('../utils/validacao');
-const { urlImagemValida } = require('../utils/cloudinary');
+const { urlImagemValida, apagarImagem } = require('../utils/cloudinary');
 const {
 	Invalido,
 	lerIdTexto,
@@ -134,6 +134,10 @@ async function atualizarColecao(req, res) {
 
 	try {
 		const dados = lerColecao(req.body);
+		const [[anterior]] = await pool.query(
+			'SELECT capa_url FROM colecoes WHERE id = ?',
+			[id],
+		);
 		const [resultado] = await pool.query(
 			'UPDATE colecoes SET nome = ?, descricao = ?, capa_url = ?, ativa = ?, destaque = ?, ordem = ? WHERE id = ?',
 			[
@@ -148,7 +152,9 @@ async function atualizarColecao(req, res) {
 		);
 		if (!resultado.affectedRows)
 			return res.status(404).json({ erro: 'Coleção não encontrada.' });
-
+		if (anterior && anterior.capa_url && anterior.capa_url !== dados.capa) {
+			apagarImagem(anterior.capa_url);
+		}
 		await registrarAuditoria(null, {
 			usuarioId: req.usuario.id,
 			acao: 'colecao.editar',
@@ -173,12 +179,14 @@ async function excluirColecao(req, res) {
 	if (!id) return res.status(404).json({ erro: 'Coleção não encontrada.' });
 
 	try {
+		let capa = null;
 		await emTransacao(async (conexao) => {
 			const [[colecao]] = await conexao.query(
-				'SELECT id, nome FROM colecoes WHERE id = ? FOR UPDATE',
+				'SELECT id, nome, capa_url FROM colecoes WHERE id = ? FOR UPDATE',
 				[id],
 			);
 			if (!colecao) throw new Invalido('Coleção não encontrada.', 404);
+			capa = colecao.capa_url;
 
 			const [[{ total }]] = await conexao.query(
 				'SELECT COUNT(*) AS total FROM produtos WHERE colecao_id = ?',
@@ -200,6 +208,7 @@ async function excluirColecao(req, res) {
 				detalhes: { nome: colecao.nome },
 			});
 		});
+		if (capa) apagarImagem(capa);
 		return res.status(204).end();
 	} catch (erro) {
 		return responderErro(res, erro, 'Não foi possível excluir a coleção.');
