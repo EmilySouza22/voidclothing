@@ -104,10 +104,11 @@ O menu do painel mostra apenas as telas a que o cargo tem acesso, mas quem decid
 - **Hospedagem:** Railway
 
 ## Prototipação
- 
+
 O layout das telas foi prototipado no Figma antes do desenvolvimento.
- 
+
 [![Figma](https://img.shields.io/badge/Ver_protótipo_no_Figma-000000?style=for-the-badge&logo=figma&logoColor=FFFFFF)](https://www.figma.com/design/SulDYgCUK81IAmuAcRHY5r/Void?node-id=0-1&t=EKTI0P7aAESgEbg3-1)
+[![Canva](https://img.shields.io/badge/Ver_no_Canva-000000?style=for-the-badge&logo=canva&logoColor=FFFFFF)](https://canva.link/z0rdnu25jbjgxau)
 
 ## Design
 
@@ -128,9 +129,19 @@ Identidade visual moderna, limpa e minimalista, com estética streetwear e urban
 - **Inter**: textos, formulários e botões
 
 ### Referências
-
-- **Shopee:** facilidade de navegação, organização dos produtos e processo de compra
-- **Nike:** apresentação visual dos produtos, identidade da marca e organização das coleções
+ 
+- [**Nike**](https://www.nike.com/): apresentação visual dos produtos, identidade da marca e organização das coleções
+- [**Shopee**](https://shopee.com.br/): facilidade de navegação, organização dos produtos e processo de compra
+- [**Amazon**](https://www.amazon.com.br/): filtros do catálogo, página de produto, carrinho, checkout e acompanhamento de pedidos
+- [**ORDO**](https://ordostudios.com/): marca de roupas com lançamentos organizados por coleção
+- [**The Coffee**](https://thecoffee.jp/): estética streetwear e apresentação das peças
+- [**Stüssy**](https://www.stussy.com/): streetwear clássico, com layout limpo e tipografia forte
+- [**Off-White**](https://www.off---white.com/): estética preta e branca, bem próxima da identidade da Void
+- [**Fear of God Essentials**](https://fearofgod.com/collections/essentials): minimalismo e fotos de produto em destaque
+- [**Cavalera**](https://www.cavalera.com.br/): streetwear brasileiro, referência para o público nacional
+- [**Onbongo**](https://www.onbongo.com.br/): streetwear brasileiro, referência para o público nacional
+- [**Adidas**](https://www.adidas.com/): filtros do catálogo, página de produto e checkout
+- [**Zara**](https://www.zara.com/): filtros do catálogo, página de produto e checkout
 
 ### Imagens
 
