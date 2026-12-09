@@ -4,7 +4,7 @@ INSERT INTO usuarios (nome, email, senha_hash, telefone, perfil, cargo)
 VALUES (
         'Rafael Void',
         'admin@voidclothing.com',
-        '$2b$10$7UO5bYbAite3l/oGS9d.w.93lesUz957rGlNUpWDePx3xc724P3O2',
+        '$2b$10$yGj2qAjHBe5ZSjcT3fOz6.gt1lChpw1X5qqoprlE1cnNt5bG.bpAa',
         '48999990001',
         'admin',
         'direcao'
@@ -12,7 +12,7 @@ VALUES (
     (
         'Julia Costa',
         'funcionario@voidclothing.com',
-        '$2b$10$RG2w2KlxXybsYu3SR3kE7.8zqpY4yyRF1B9j9Lzmf5bVSsQc.ERfi',
+        '$2b$10$aE6q27kgB0qpYkzAtUeTvu4ieDRemFhBqFzZKQ0P74O3f1lpXyEBO',
         '48999990002',
         'funcionario',
         'vendas'
@@ -20,7 +20,7 @@ VALUES (
     (
         'Lucas Almeida',
         'lucas@email.com',
-        '$2b$10$UQgRduRqqqATZnSE5SDC1uK3c5ZFgYE91U4dU.FVtZVJ/IA4ZPZZu',
+        '$2b$10$jnGsCYkZk6Z/He7ErPLUceXvtZr.wl.w/OpsIoUn6VPa3Hn1.p1/e',
         '48999990003',
         'cliente',
         NULL
@@ -28,7 +28,7 @@ VALUES (
     (
         'Marina Silva',
         'marina@email.com',
-        '$2b$10$0eAI.QDAIBgyqyxzgKgM6uVeel/MB7pmsWNBmyPF3RPxfftXuL9FS',
+        '$2b$10$eOv.ZCVvDi7g1QbVjn6QcuayfmFVFO0weGyIUR9BmN8zYN4EToHre',
         '48999990004',
         'cliente',
         NULL
@@ -36,7 +36,7 @@ VALUES (
     (
         'Pedro Santos',
         'pedro@email.com',
-        '$2b$10$QiOo67avR6O5jSufcmbDze4hbUu11SpyFpjqCTSltMYfWQ/M3L1YS',
+        '$2b$10$FfFsBUKGvLvcdyVhNIwb2OzmX4RJFow0vXsDehFyTMaOx6AUUoFZe',
         '48999990005',
         'cliente',
         NULL
@@ -44,7 +44,7 @@ VALUES (
     (
         'Bruno Ramos',
         'financeiro@voidclothing.com',
-        '$2b$10$RG2w2KlxXybsYu3SR3kE7.8zqpY4yyRF1B9j9Lzmf5bVSsQc.ERfi',
+        '$2b$10$3SH4Ve.tvQefM0tMa52dGexJeVM3DOuZRXuPCCNuApCrjE1mlHI7K',
         '48999990006',
         'funcionario',
         'financeiro'
@@ -52,7 +52,7 @@ VALUES (
     (
         'Carla Nunes',
         'estoque@voidclothing.com',
-        '$2b$10$RG2w2KlxXybsYu3SR3kE7.8zqpY4yyRF1B9j9Lzmf5bVSsQc.ERfi',
+        '$2b$10$.RteeUXyaWcy.4/TIY9O6eeDWrKAz3sp7zuzWNrFHHaDC0inuvzhW',
         '48999990007',
         'funcionario',
         'estoque'
@@ -60,7 +60,7 @@ VALUES (
     (
         'Diego Lima',
         'marketing@voidclothing.com',
-        '$2b$10$RG2w2KlxXybsYu3SR3kE7.8zqpY4yyRF1B9j9Lzmf5bVSsQc.ERfi',
+        '$2b$10$YrMd9GgWCN9DptqIK5JdROphNRJD8KtAMv7ChoPj/2vncccQcbQ76',
         '48999990008',
         'funcionario',
         'marketing'
